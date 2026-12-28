@@ -410,6 +410,14 @@ img { max-width: 100%; display: block; }
   .page .section { padding-top: 24px; padding-bottom: 24px; }
   .page .section-head { margin-bottom: 24px; }
 }
+@media (min-width: 721px) and (max-height: 660px) {
+  .page .intro { padding-top: 20px; padding-bottom: 56px; }
+  .page .intro .short-rule { margin: 14px 0; }
+  .page .down { bottom: 14px; }
+  .page .section { padding-top: 16px; padding-bottom: 16px; }
+  .page .section-head { margin-bottom: 18px !important; }
+  .page .section-head .short-rule { margin-top: 14px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .paged { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
@@ -424,11 +432,11 @@ img { max-width: 100%; display: block; }
 /* ---- about: list beside a detail panel ----------------------------------- */
 .tabs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px 56px; align-items: start; }
 .tab-list button {
-  display: block; width: 100%; text-align: left; padding: 16px 0; border: 0; border-bottom: 1px solid var(--muted);
+  display: flex; align-items: baseline; width: 100%; text-align: left; padding: 16px 0; border: 0; border-bottom: 1px solid var(--muted);
   background: none; color: var(--accent); cursor: pointer; font-family: var(--font-display); font-weight: var(--title-weight);
   font-size: clamp(19px, 2vw, 24px); line-height: 1.2; letter-spacing: var(--title-tracking); transition: padding .3s, box-shadow .3s;
 }
-.tab-list .num { letter-spacing: 0; margin-right: 8px; }
+.tab-list .num { flex: none; letter-spacing: 0; margin-right: 12px; }
 .tab-list button:hover { padding-left: 8px; }
 .tab-list button[aria-selected="true"] { color: var(--heading); padding-left: 18px; box-shadow: inset 5px 0 0 var(--accent); }
 .tab-panels { display: grid; gap: 40px; }

@@ -139,7 +139,7 @@
       var next = at + 1;
       if (e.deltaY > 0) {
         /* a part taller than the screen scrolls normally to its end first */
-        if (page.offsetTop + page.offsetHeight > window.scrollY + window.innerHeight + 3) return;
+        if (page.offsetTop + page.offsetHeight > window.scrollY + window.innerHeight + 24) return;
       } else {
         if (window.scrollY > stops[at] + 3) return;
         next = at - 1;
