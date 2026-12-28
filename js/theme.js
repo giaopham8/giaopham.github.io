@@ -18,10 +18,10 @@
   } catch (e) {}
   if (PACK === 'serif') root.dataset.pack = 'serif';
 
-  /* ---- DARK / LIGHT: follows the visitor's system until they use the toggle */
+  /* ---- DARK / LIGHT: always opens in light; the footer toggle switches to dark */
   var saved = null;
   try { saved = localStorage.getItem('sf-theme'); } catch (e) {}
-  root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = saved || 'light';
 
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.querySelector('[data-theme-toggle]');
