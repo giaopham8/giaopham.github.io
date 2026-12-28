@@ -1,4 +1,5 @@
-/* Projects menu and chart buttons. The pages also work without this file. */
+/* Menu, chart buttons, role lists and scroll effects. The pages also work
+   without this file, and movement is off for visitors who prefer less of it. */
 (function () {
   /* ---- Financial Projects menu: close on Escape or a click elsewhere ------ */
   var menu = document.querySelector('.menu');
@@ -54,4 +55,80 @@
       });
     });
   });
+
+  /* ---- Lists beside a detail panel (roles, challenges) -------------------- */
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(box.querySelectorAll('[role="tabpanel"]'));
+
+    function show(i) {
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        t.tabIndex = k === i ? 0 : -1;
+        panels[k].classList.toggle('on', k === i);
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!move) return;
+        e.preventDefault();
+        var next = (i + move + tabs.length) % tabs.length;
+        show(next);
+        tabs[next].focus();
+      });
+    });
+    box.classList.add('ready');
+    show(0);
+  });
+
+  /* ---- Dots at the side: mark the section in view ------------------------- */
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
+  if (dots.length) {
+    var mark = function () {
+      var end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var now = 0;
+      dots.forEach(function (d, i) {
+        if (document.querySelector(d.hash).getBoundingClientRect().top < window.innerHeight * 0.45) now = i;
+      });
+      if (end) now = dots.length - 1;
+      dots.forEach(function (d, i) {
+        if (i === now) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* ---- Content slides in and the journey line fills when first seen ------- */
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('seen');
+      seen.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section > .wrap, .journey').forEach(function (el) {
+    if (!el.matches('.journey') && el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('wait');
+    seen.observe(el);
+  });
+
+  /* ---- Photo leans towards the mouse -------------------------------------- */
+  var photo = document.querySelector('.photo');
+  if (photo && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    photo.addEventListener('pointermove', function (e) {
+      var r = photo.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      photo.style.transform = 'perspective(900px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 10) + 'deg)';
+    });
+    photo.addEventListener('pointerleave', function () { photo.style.transform = ''; });
+  }
 })();
