@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giao Pham · Finance portfolio</title>
-<meta name="description" content="Finance portfolio of Giao Pham, MSc Economics &amp; Finance student in Kleve, Germany: FP&amp;A, controlling and financial analysis.">
+<meta name="description" content="Finance portfolio of Giao Pham, Economics &amp; Finance master’s student in Kleve, Germany: FP&amp;A, controlling and financial analysis.">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,14 +12,21 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/theme.js"></script>
+<script src="js/site.js" defer></script>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <a href="index.html" aria-current="page">Home</a>
-  <a href="work.html">Financial Projects</a>
+  <details class="menu">
+    <summary>Financial Projects</summary>
+    <div class="menu-list">
+      <a href="superstore.html"><span>(01)</span> Superstore</a>
+      <a href="inditex.html"><span>(02)</span> Inditex</a>
+    </div>
+  </details>
   <a href="about.html">About</a>
-  <a href="files/cv.pdf">Download CV</a>
+  <a href="research.html">Research</a>
 </nav>
 
 <main>
@@ -29,83 +36,34 @@
     <hr class="short-rule">
     <p class="statement">Master’s student looking for an internship or working-student role in <strong>financial analysis, FP&amp;A or controlling.</strong></p>
     <div class="btn-row">
-      <a class="btn" href="work.html">Financial projects</a>
-      <a class="btn btn-line" href="files/cv.pdf">Download CV</a>
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn btn-line" href="about.html">A bit about me</a>
     </div>
-    <ul class="profile-links">
-      <li><a href="mailto:work.ptqgiao8@gmail.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/giaopham86/">LinkedIn</a></li>
-    </ul>
   </header>
 
   <!-- ============ FINANCIAL PROJECTS ============ -->
-  <section class="section" aria-labelledby="projects-h">
+  <section class="section" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-h">Financial projects</h2>
         <hr class="short-rule">
       </div>
-      <div class="entries">
-        <article class="entry">
-          <p class="when">FP&amp;A · Excel and Power BI</p>
-          <h3><a href="work.html#superstore">Superstore: budget, forecast and variance model</a></h3>
-          <p>Is the company on track to meet its profit budget, and where is it losing profit? Profit was 14% above budget after nine months, but sales discounted above 20% lost $23.4k.</p>
-          <table class="bars">
-            <caption>Profit by discount level, January to September 2017</caption>
-            <tbody>
-              <tr><th scope="row">No discount</th><td><span class="bar" style="--s:0.237;--w:0.763"></span>$66.4k</td></tr>
-              <tr><th scope="row">Up to 10%</th><td><span class="bar" style="--s:0.237;--w:0.030"></span>$2.6k</td></tr>
-              <tr><th scope="row">10 – 20%</th><td><span class="bar" style="--s:0.237;--w:0.233"></span>$20.3k</td></tr>
-              <tr class="lead"><th scope="row">20 – 30%</th><td><span class="bar" style="--s:0.205;--w:0.032"></span>−$2.8k</td></tr>
-              <tr class="lead"><th scope="row">Over 30%</th><td><span class="bar" style="--s:0.000;--w:0.237"></span>−$20.6k</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Public Sample Superstore sales data with a simulated budget. The link between discounts and losses is an association, not proof of cause.</p>
-        </article>
-        <article class="entry">
-          <p class="when">Financial analysis · Excel</p>
-          <h3><a href="work.html#inditex">Inditex: profitability, cash and peers</a></h3>
-          <p>Is Inditex more profitable than its peers, and does the profit turn into cash? It had the highest operating margin of the three, but its free cash flow no longer covered its dividend in FY2025.</p>
-          <table class="bars wide-label">
-            <caption>Inditex free cash flow and dividends paid, € million</caption>
-            <tbody>
-              <tr class="lead group"><th scope="row">FY2023 free cash flow</th><td><span class="bar" style="--w:0.967"></span>5,062</td></tr>
-              <tr><th scope="row">FY2023 dividends</th><td><span class="bar" style="--w:0.715"></span>3,744</td></tr>
-              <tr class="lead group"><th scope="row">FY2024 free cash flow</th><td><span class="bar" style="--w:0.920"></span>4,814</td></tr>
-              <tr><th scope="row">FY2024 dividends</th><td><span class="bar" style="--w:0.916"></span>4,797</td></tr>
-              <tr class="lead group"><th scope="row">FY2025 free cash flow</th><td><span class="bar" style="--w:0.895"></span>4,686</td></tr>
-              <tr><th scope="row">FY2025 dividends</th><td><span class="bar" style="--w:1.000"></span>5,235</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Source: Inditex annual accounts. FY2025 ended on 31 January 2026.</p>
-        </article>
+      <div class="cards">
+        <a class="card" href="superstore.html">
+          <span class="when">(01) FP&amp;A</span>
+          <strong class="big">$23.4k</strong>
+          <span class="card-title">Superstore: budget, forecast and variance model</span>
+          <span class="card-text">lost on sales discounted above 20%, while total profit was 14% above budget after nine months.</span>
+          <span class="card-go">Excel and Power BI <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="card" href="inditex.html">
+          <span class="when">(02) Financial analysis</span>
+          <strong class="big">0.90x</strong>
+          <span class="card-title">Inditex: profitability, cash and peers</span>
+          <span class="card-text">is how far free cash flow covered the dividend in FY2025, down from 1.35x two years earlier.</span>
+          <span class="card-go">Report and Excel <span aria-hidden="true">→</span></span>
+        </a>
       </div>
-      <p class="more"><a href="work.html">See how I did each project →</a></p>
-    </div>
-  </section>
-
-  <!-- ============ BACKGROUND ============ -->
-  <section class="section" aria-labelledby="bg-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="bg-h">Background</h2>
-        <hr class="short-rule">
-      </div>
-      <div class="cols3">
-        <article class="col">
-          <h3>MSc Economics &amp; Finance</h3>
-          <p>Rhein-Waal University of Applied Sciences, since October 2026.</p>
-        </article>
-        <article class="col">
-          <h3>Investment Banking Intern</h3>
-          <p>Company reports and industry analyses at Sai Gon - Ha Noi Securities, 2025.</p>
-        </article>
-        <article class="col">
-          <h3>BSc International Finance</h3>
-          <p>University of Economics Ho Chi Minh City. Final grade 1.2 in the German system.</p>
-        </article>
-      </div>
-      <p class="more"><a href="about.html">More about me →</a></p>
     </div>
   </section>
 
@@ -113,10 +71,10 @@
   <section class="section" id="contact" aria-labelledby="contact-h">
     <div class="wrap" style="text-align:center">
       <div class="section-head" style="margin-bottom:20px">
-        <h2 id="contact-h">Get in touch</h2>
+        <h2 id="contact-h">Let’s talk</h2>
         <hr class="short-rule">
       </div>
-      <p class="prose">The best way to reach me is by email.</p>
+      <p class="prose">I am looking for an internship or working-student role in financial analysis, FP&amp;A or controlling.</p>
       <div class="btn-row">
         <a class="btn" href="mailto:work.ptqgiao8@gmail.com">work.ptqgiao8@gmail.com</a>
         <a class="btn btn-line" href="https://www.linkedin.com/in/giaopham86/">LinkedIn</a>
@@ -128,7 +86,6 @@
 <footer class="foot">
   <a href="index.html">© 2026 Giao Pham</a>
   <button type="button" class="toggle" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span data-theme-label>Dark</span></button>
-  <a href="https://github.com/tuannguyen8390/sciencefolio" rel="noopener">Built with Sciencefolio</a>
 </footer>
 
 </body>

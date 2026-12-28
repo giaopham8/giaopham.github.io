@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inditex: profitability, cash and peers · Giao Pham</title>
+<meta name="description" content="Financial analysis by Giao Pham: Inditex compared with H&amp;M Group and Fast Retailing, FY2023 to FY2025.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav-name" href="index.html">Giao Pham</a>
+  <a href="index.html">Home</a>
+  <details class="menu">
+    <summary class="current">Financial Projects</summary>
+    <div class="menu-list">
+      <a href="superstore.html"><span>(01)</span> Superstore</a>
+      <a href="inditex.html" aria-current="page"><span>(02)</span> Inditex</a>
+    </div>
+  </details>
+  <a href="about.html">About</a>
+  <a href="research.html">Research</a>
+</nav>
+
+<main>
+  <header class="page-head">
+    <p class="kicker">(02) Financial analysis · Individual coursework</p>
+    <h1 class="long">Inditex: profitability, cash and peers</h1>
+    <hr class="short-rule">
+    <p>Is Inditex, the owner of Zara, more profitable than H&amp;M Group and Fast Retailing, and does the profit turn into cash?</p>
+    <div class="btn-row">
+      <a class="btn" href="files/inditex-case-study.pdf">Read the report</a>
+      <a class="btn btn-line" href="files/inditex-tables-and-charts.xlsx" download>Excel workbook</a>
+    </div>
+  </header>
+
+  <section class="section flush-top" aria-label="Project">
+    <div class="wrap chapter">
+      <div class="case">
+        <h2>What I did</h2>
+        <ul>
+          <li>Analysed Inditex’s financial statements for FY2023 – FY2025: growth, cost structure, working capital, cash flow and financing.</li>
+          <li>Compared growth, margins, inventory turnover and liquidity with H&amp;M Group and Fast Retailing.</li>
+          <li>Built the tables and charts in a linked Excel workbook and wrote the report.</li>
+        </ul>
+        <h2>Finding</h2>
+        <p>Inditex had the highest operating margin of the three, but its free cash flow no longer covered its dividend. Cover fell from 1.35 times in FY2023 to 0.90 times in FY2025.</p>
+      </div>
+      <table class="bars wide-label">
+        <caption>Inditex free cash flow and dividends paid, € million</caption>
+        <tbody>
+          <tr class="lead group"><th scope="row">FY2023 free cash flow</th><td><span class="bar" style="--w:0.967"></span>5,062</td></tr>
+          <tr><th scope="row">FY2023 dividends</th><td><span class="bar" style="--w:0.715"></span>3,744</td></tr>
+          <tr class="lead group"><th scope="row">FY2024 free cash flow</th><td><span class="bar" style="--w:0.920"></span>4,814</td></tr>
+          <tr><th scope="row">FY2024 dividends</th><td><span class="bar" style="--w:0.916"></span>4,797</td></tr>
+          <tr class="lead group"><th scope="row">FY2025 free cash flow</th><td><span class="bar" style="--w:0.895"></span>4,686</td></tr>
+          <tr><th scope="row">FY2025 dividends</th><td><span class="bar" style="--w:1.000"></span>5,235</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Source: Inditex annual accounts. FY2025 ended on 31 January 2026.</p>
+      <h2 class="explore-h">Compare the three companies</h2>
+      <div class="explorer" data-explorer id="inditex-chart">
+        <div class="filters" role="group" aria-label="Choose a measure">
+          <button type="button" class="filter" data-key="margin" aria-pressed="true">Operating margin</button>
+          <button type="button" class="filter" data-key="growth" aria-pressed="false">Revenue growth</button>
+          <button type="button" class="filter" data-key="turnover" aria-pressed="false">Inventory turnover</button>
+          <button type="button" class="filter" data-key="liquidity" aria-pressed="false">Current ratio</button>
+        </div>
+        <div class="filters" role="group" aria-label="Choose a year">
+          <button type="button" class="filter" data-key="FY2023" aria-pressed="false">FY2023</button>
+          <button type="button" class="filter" data-key="FY2024" aria-pressed="false">FY2024</button>
+          <button type="button" class="filter" data-key="FY2025" aria-pressed="true">FY2025</button>
+        </div>
+        <table class="bars wide-label">
+          <caption>Operating margin, FY2025</caption>
+          <tbody style="--rows:3">
+            <tr class="lead"><th scope="row">Inditex</th><td><span class="bar" style="--s:0.000;--w:1.000"></span><span class="val">20.1%</span></td></tr>
+            <tr><th scope="row">H&amp;M Group</th><td><span class="bar" style="--s:0.000;--w:0.403"></span><span class="val">8.1%</span></td></tr>
+            <tr><th scope="row">Fast Retailing</th><td><span class="bar" style="--s:0.000;--w:0.826"></span><span class="val">16.6%</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note" aria-live="polite">Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.</p>
+        <script type="application/json">{"margin|FY2023": {"caption": "Operating margin, FY2023", "min": 0, "max": 20.1, "note": "Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.", "rows": [["Inditex", 18.9, "18.9%", 1], ["H&amp;M Group", 6.2, "6.2%", 0], ["Fast Retailing", 13.8, "13.8%", 0]]}, "margin|FY2024": {"caption": "Operating margin, FY2024", "min": 0, "max": 20.1, "note": "Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.", "rows": [["Inditex", 19.6, "19.6%", 1], ["H&amp;M Group", 7.4, "7.4%", 0], ["Fast Retailing", 16.1, "16.1%", 0]]}, "margin|FY2025": {"caption": "Operating margin, FY2025", "min": 0, "max": 20.1, "note": "Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.", "rows": [["Inditex", 20.1, "20.1%", 1], ["H&amp;M Group", 8.1, "8.1%", 0], ["Fast Retailing", 16.6, "16.6%", 0]]}, "growth|FY2023": {"caption": "Revenue growth, FY2023", "min": -2.6, "max": 20.2, "note": "Growth is Inditex’s weaker area. It outgrew H&amp;M every year but trailed Fast Retailing. Each company reports in its own currency.", "rows": [["Inditex", 10.4, "10.4%", 1], ["H&amp;M Group", 5.6, "5.6%", 0], ["Fast Retailing", 20.2, "20.2%", 0]]}, "growth|FY2024": {"caption": "Revenue growth, FY2024", "min": -2.6, "max": 20.2, "note": "Growth is Inditex’s weaker area. It outgrew H&amp;M every year but trailed Fast Retailing. Each company reports in its own currency.", "rows": [["Inditex", 7.5, "7.5%", 1], ["H&amp;M Group", -0.7, "−0.7%", 0], ["Fast Retailing", 12.2, "12.2%", 0]]}, "growth|FY2025": {"caption": "Revenue growth, FY2025", "min": -2.6, "max": 20.2, "note": "Growth is Inditex’s weaker area. It outgrew H&amp;M every year but trailed Fast Retailing. Each company reports in its own currency.", "rows": [["Inditex", 3.2, "3.2%", 1], ["H&amp;M Group", -2.6, "−2.6%", 0], ["Fast Retailing", 9.6, "9.6%", 0]]}, "turnover|FY2023": {"caption": "Inventory turnover, FY2023", "min": 0, "max": 5.18, "note": "In FY2025, Inditex turned over its inventory about 1.6 times as fast as Fast Retailing and 1.8 times as fast as H&amp;M. Accounting for inventory costs differs between companies.", "rows": [["Inditex", 4.93, "4.93x", 1], ["H&amp;M Group", 2.88, "2.88x", 0], ["Fast Retailing", 2.84, "2.84x", 0]]}, "turnover|FY2024": {"caption": "Inventory turnover, FY2024", "min": 0, "max": 5.18, "note": "In FY2025, Inditex turned over its inventory about 1.6 times as fast as Fast Retailing and 1.8 times as fast as H&amp;M. Accounting for inventory costs differs between companies.", "rows": [["Inditex", 5.18, "5.18x", 1], ["H&amp;M Group", 2.81, "2.81x", 0], ["Fast Retailing", 3.1, "3.10x", 0]]}, "turnover|FY2025": {"caption": "Inventory turnover, FY2025", "min": 0, "max": 5.18, "note": "In FY2025, Inditex turned over its inventory about 1.6 times as fast as Fast Retailing and 1.8 times as fast as H&amp;M. Accounting for inventory costs differs between companies.", "rows": [["Inditex", 5.07, "5.07x", 1], ["H&amp;M Group", 2.81, "2.81x", 0], ["Fast Retailing", 3.19, "3.19x", 0]]}, "liquidity|FY2023": {"caption": "Current ratio, FY2023", "min": 0, "max": 2.98, "note": "Inditex’s ratio fell as it moved cash into stores and logistics. Fast Retailing keeps the largest buffer.", "rows": [["Inditex", 1.79, "1.79x", 1], ["H&amp;M Group", 1.19, "1.19x", 0], ["Fast Retailing", 2.98, "2.98x", 0]]}, "liquidity|FY2024": {"caption": "Current ratio, FY2024", "min": 0, "max": 2.98, "note": "Inditex’s ratio fell as it moved cash into stores and logistics. Fast Retailing keeps the largest buffer.", "rows": [["Inditex", 1.61, "1.61x", 1], ["H&amp;M Group", 1.14, "1.14x", 0], ["Fast Retailing", 2.77, "2.77x", 0]]}, "liquidity|FY2025": {"caption": "Current ratio, FY2025", "min": 0, "max": 2.98, "note": "Inditex’s ratio fell as it moved cash into stores and logistics. Fast Retailing keeps the largest buffer.", "rows": [["Inditex", 1.54, "1.54x", 1], ["H&amp;M Group", 1.18, "1.18x", 0], ["Fast Retailing", 2.77, "2.77x", 0]]}}</script>
+      </div>
+      <p class="note source">Financial years end in different months: Inditex in January, H&amp;M in November, Fast Retailing in August.</p>
+    </div>
+  </section>
+
+  <a class="next" href="superstore.html"><span>Next project</span> Superstore →</a>
+</main>
+
+<footer class="foot">
+  <a href="index.html">© 2026 Giao Pham</a>
+  <button type="button" class="toggle" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span data-theme-label>Dark</span></button>
+</footer>
+
+</body>
+</html>
