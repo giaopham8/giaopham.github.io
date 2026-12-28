@@ -108,7 +108,7 @@
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  /* ---- Content slides in and the journey line fills when first seen ------- */
+  /* ---- Content slides in when first seen ------------------------------------ */
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -116,8 +116,8 @@
       seen.unobserve(e.target);
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.section > .wrap, .journey').forEach(function (el) {
-    if (!el.matches('.journey') && el.getBoundingClientRect().top < window.innerHeight) return;
+  document.querySelectorAll('.section > .wrap').forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add('wait');
     seen.observe(el);
   });
