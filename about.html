@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Giao Pham</title>
-<meta name="description" content="Education, experience, skills and awards of Giao Pham, MSc Economics &amp; Finance student in Kleve, Germany.">
+<meta name="description" content="About Giao Pham, a Vietnamese master’s student in Economics and Finance based in Germany.">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,140 +12,162 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/theme.js"></script>
+<script src="js/site.js" defer></script>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <a class="nav-name" href="index.html">Giao Pham</a>
   <a href="index.html">Home</a>
-  <a href="work.html">Financial Projects</a>
+  <a href="projects.html">Financial Projects</a>
   <a href="about.html" aria-current="page">About</a>
-  <a href="files/cv.pdf">Download CV</a>
+  <a href="research.html">Research</a>
 </nav>
 
 <main>
-  <header class="page-head">
-    <h1>About</h1>
-    <hr class="short-rule">
+  <header class="intro" id="top">
+    <div class="intro-text">
+      <p class="kicker">A bit about me</p>
+      <h1>Made in Vietnam. Shining in Germany.</h1>
+      <hr class="short-rule">
+      <p>I’m a Vietnamese master’s student based in Germany, studying Economics and Finance.</p>
+      <p>I have learned how money moves through an economy, and how to turn raw figures into something people can act on. AI can now analyse those figures in seconds. So what still draws me to finance?</p>
+      <p>A spreadsheet can show how much someone has invested. It takes a conversation to understand why they believe in the project, or what risk keeps them up at night. As a financial analyst, I want to use AI to explore the numbers and bring that human understanding to the decisions I make.</p>
+      <p>For me, the numbers are where the curiosity starts. What matters more is understanding the business behind them and the people who make it work.</p>
+    </div>
+    <!-- PHOTO: add your picture to the images folder as profile.jpg and it appears here. Until then, the frame shows your initials. -->
+    <figure class="photo"><span aria-hidden="true">GP</span><img src="images/profile.jpg" alt="Portrait of Giao Pham" width="640" height="800" onerror="this.remove()"></figure>
   </header>
 
-  <section class="section flush-top">
-    <div class="prose">
-      <p>I am a master’s student in Economics &amp; Finance at Rhein-Waal University of Applied Sciences in Kleve, Germany. I am looking for an internship or working-student role in Germany in financial analysis, FP&amp;A or controlling.</p>
-      <p>Before that, I studied International Finance at the University of Economics Ho Chi Minh City (UEH) in Vietnam and interned in investment banking at Sai Gon - Ha Noi Securities. In my own projects I build budgets, forecasts and variance analyses in Excel and Power BI.</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn" href="mailto:work.ptqgiao8@gmail.com">Email me</a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/giaopham86/">LinkedIn</a>
-      <a class="btn btn-line" href="files/cv.pdf">Download CV</a>
+  <!-- ============ JOURNEY ============ -->
+  <ol class="journey" aria-label="My journey">
+    <li><span class="year">2021</span><strong>Ho Chi Minh City</strong><span>Bachelor’s in International Finance</span></li>
+    <li><span class="year">2025</span><strong>Ho Chi Minh City</strong><span>First roles in finance and research</span></li>
+    <li><span class="year">Now</span><strong>Kleve</strong><span>Master’s in Economics &amp; Finance</span></li>
+  </ol>
+
+  <nav class="dots" aria-label="On this page">
+    <a href="#top"><span>About me</span></a>
+    <a href="#roles"><span>Roles</span></a>
+    <a href="#education"><span>Education</span></a>
+    <a href="#challenges"><span>Challenges</span></a>
+    <a href="#contact"><span>Contact</span></a>
+  </nav>
+
+  <section class="section" id="roles" aria-labelledby="roles-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="roles-h">Roles along the way</h2>
+        <hr class="short-rule">
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Roles" aria-orientation="vertical">
+          <button type="button" role="tab" id="role-tab-1" aria-controls="role-1" aria-selected="true"><span class="num">(01)</span> Financial Analyst Intern</button>
+          <button type="button" role="tab" id="role-tab-2" aria-controls="role-2" aria-selected="false"><span class="num">(02)</span> Research Assistant</button>
+        </div>
+        <div class="tab-panels">
+          <div role="tabpanel" id="role-1" aria-labelledby="role-tab-1">
+            <p class="when">07/2025 – 12/2025</p>
+            <h3>Financial Analyst Intern</h3>
+            <p class="org">Sai Gon - Ha Noi Securities Joint Stock Company, Ho Chi Minh City</p>
+            <ul>
+              <li>Analysed companies’ financial performance in the context of market trends, and turned key metrics into investment insights for internal decision-makers.</li>
+              <li>Evaluated growth potential in the steel, retail and household goods sectors by comparing market trends, competition and the factors shaping each sector’s outlook.</li>
+            </ul>
+          </div>
+          <div role="tabpanel" id="role-2" aria-labelledby="role-tab-2">
+            <p class="when">01/2025 – 01/2026</p>
+            <h3>Research Assistant</h3>
+            <p class="org">University of Economics Ho Chi Minh City (UEH), Vietnam</p>
+            <p>Assessed ESG disclosures in the annual reports of 100+ Vietnamese listed companies across 11 industries, and compiled the scores into a dataset for peer comparison.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="edu-h">
+  <section class="section" id="education" aria-labelledby="education-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="edu-h">Education</h2>
+        <h2 id="education-h">Education</h2>
         <hr class="short-rule">
       </div>
-      <div class="entries">
-        <article class="entry">
-          <p class="when">10/2026 – 10/2028 · Kleve, Germany</p>
+      <div class="edu">
+        <div>
+          <p class="edu-year">2026 – 2028</p>
           <h3>MSc in Economics &amp; Finance</h3>
-          <p>Rhein-Waal University of Applied Sciences</p>
-        </article>
-        <article class="entry">
-          <p class="when">10/2021 – 12/2024 · Ho Chi Minh City, Vietnam</p>
+          <p>Rhein-Waal University of Applied Sciences, Kleve, Germany</p>
+        </div>
+        <div>
+          <p class="edu-year">2021 – 2024</p>
           <h3>BSc in International Finance</h3>
-          <p>University of Economics Ho Chi Minh City (UEH). Final grade: 1.2 (German grading system).</p>
-        </article>
+          <p>University of Economics Ho Chi Minh City (UEH), Vietnam</p>
+          <p>Final grade: 1.2 in the German grading system</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="exp-h">
+  <section class="section" id="challenges" aria-labelledby="challenges-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="exp-h">Experience</h2>
+        <h2 id="challenges-h">Challenges I took on</h2>
         <hr class="short-rule">
       </div>
-      <div class="entries">
-        <article class="entry">
-          <p class="when">07/2025 – 12/2025 · Ho Chi Minh City, Vietnam</p>
-          <h3>Investment Banking Intern</h3>
-          <p>Sai Gon - Ha Noi Securities Joint Stock Company. Prepared company reports on key financial metrics, analysed industries including steel, retail and household goods, and supported legal and financial due diligence.</p>
-        </article>
-        <article class="entry">
-          <p class="when">01/2025 – 01/2026 · UEH, Vietnam</p>
-          <h3>Research Assistant</h3>
-          <p>Assessed ESG disclosures in the annual reports of 100+ Vietnamese listed companies across 11 industries, and compiled the scores into a dataset for peer comparison.</p>
-        </article>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Challenges" aria-orientation="vertical">
+          <button type="button" role="tab" id="chal-tab-1" aria-controls="chal-1" aria-selected="true"><span class="num">(01)</span> TEEP@AsiaPlus Program</button>
+          <button type="button" role="tab" id="chal-tab-2" aria-controls="chal-2" aria-selected="false"><span class="num">(02)</span> Next Trainee Challenge</button>
+          <button type="button" role="tab" id="chal-tab-3" aria-controls="chal-3" aria-selected="false"><span class="num">(03)</span> ACCA Finhack Virtual</button>
+        </div>
+        <div class="tab-panels">
+          <div role="tabpanel" id="chal-1" aria-labelledby="chal-tab-1">
+            <p class="when">2025 · Candidate</p>
+            <h3>TEEP@AsiaPlus Program</h3>
+            <p class="org">NSYSU, Taiwan</p>
+            <p>One of 40 people selected from 500 applicants (8%) for a 12-week consulting program organised by the Taiwan Ministry of Education.</p>
+          </div>
+          <div role="tabpanel" id="chal-2" aria-labelledby="chal-tab-2">
+            <p class="when">2024 · First Runner-Up</p>
+            <h3>Next Trainee Challenge</h3>
+            <p class="org">Nationwide, 1,000+ participants</p>
+            <p>Finance Lead in the business case round. I built the financial projections, evaluated whether the investment was feasible and supported the strategic recommendations.</p>
+          </div>
+          <div role="tabpanel" id="chal-3" aria-labelledby="chal-tab-3">
+            <p class="when">2024 · Winning team</p>
+            <h3>ACCA Finhack Virtual</h3>
+            <p class="org">Nationwide, 1,400 participants</p>
+            <p>Analysed the financial feasibility and operational risks of adopting generative AI at a software company, and evaluated a strategic M&amp;A opportunity in the Chinese fintech market.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="skills-h">
+  <section class="section" id="skills" aria-labelledby="skills-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="skills-h">Skills</h2>
+        <h2 id="skills-h">Tools and languages</h2>
         <hr class="short-rule">
       </div>
-      <div class="entries">
-        <article class="entry">
-          <p class="when">Software</p>
-          <h3>Advanced Excel, Power BI, Stata, Python</h3>
-          <p>Excel includes Power Query, PivotTables and VBA.</p>
-        </article>
-        <article class="entry">
-          <p class="when">Finance</p>
-          <h3>Financial analysis, planning, modelling and valuation</h3>
-        </article>
-        <article class="entry">
-          <p class="when">Languages</p>
-          <h3>English, German, Vietnamese</h3>
-          <p>English: very good. German: B1. Vietnamese: native.</p>
-        </article>
-      </div>
+      <dl class="facts">
+        <div><dt>Software</dt><dd>Advanced Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python</dd></div>
+        <div><dt>Languages</dt><dd>English (very good), German (B1), Vietnamese (native)</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="awards-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="awards-h">Awards</h2>
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap" style="text-align:center">
+      <div class="section-head" style="margin-bottom:20px">
+        <h2 id="contact-h">Let’s talk</h2>
         <hr class="short-rule">
       </div>
-      <div class="entries">
-        <article class="entry">
-          <p class="when">2025 · NSYSU, Taiwan</p>
-          <h3>Candidate, TEEP@AsiaPlus Program</h3>
-          <p>One of 40 selected from 500 applicants for a 12-week consulting program.</p>
-        </article>
-        <article class="entry">
-          <p class="when">2024 · Vietnam</p>
-          <h3>First Runner-Up, Next Trainee Challenge</h3>
-          <p>Finance Lead in the business case round, in a nationwide competition with 1,000+ participants.</p>
-        </article>
-        <article class="entry">
-          <p class="when">2024 · Vietnam</p>
-          <h3>Winning team, ACCA Finhack Virtual</h3>
-          <p>Assessed the financial feasibility and risks of adopting generative AI at a software company. 1,400 participants nationwide.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="research-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="research-h">Extracurricular research</h2>
-        <hr class="short-rule">
-      </div>
-      <div class="entries">
-        <article class="entry">
-          <p class="when">UEH · Research Team Leader</p>
-          <h3>The Impact of FinTech on Inclusive Green Growth: Global Evidence</h3>
-          <p>Led a study of 51 countries. It won the A Prize at the UEH Young Researcher Competition.</p>
-        </article>
+      <p class="prose">I am looking for an internship or working-student role in financial analysis, FP&amp;A or controlling.</p>
+      <div class="btn-row">
+        <a class="btn" href="mailto:work.ptqgiao8@gmail.com">work.ptqgiao8@gmail.com</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/giaopham86/">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -154,7 +176,6 @@
 <footer class="foot">
   <a href="index.html">© 2026 Giao Pham</a>
   <button type="button" class="toggle" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span data-theme-label>Dark</span></button>
-  <a href="https://github.com/tuannguyen8390/sciencefolio" rel="noopener">Built with Sciencefolio</a>
 </footer>
 
 </body>
