@@ -8,15 +8,17 @@
 
 :root {
   /* ---- neutrals ------------------------------------------------------- */
-  --paper: #f3f2f2;
-  --ink: #201e1d;
-  --surface: #eceae4;
+  --paper: #ffffff;
+  --ink: #1c2430;
+  --surface: #ffffff;
+  --heading: #14284b;         /* navy: names, titles, headings */
+  --muted: #a3b1c6;           /* peer bars in the comparison chart */
 
   /* ---- 2) ACCENT ------------------------------------------------------
-     Ships as plain ink: no color, no shared brand. Pick one (light + dark
-     values; the dark one needs to be lighter so it stays readable).        */
-  --accent-light: #201e1d;
-  --accent-dark: #f3f2f2;
+     Blue, for links and buttons (light + dark values; the dark one needs
+     to be lighter so it stays readable).                                   */
+  --accent-light: #1d4ed8;
+  --accent-dark: #8ab4ff;
   /* --accent-light: #2545d3;  --accent-dark: #8aa2ff;   cobalt  */
   /* --accent-light: #1e6f50;  --accent-dark: #6fd1a8;   forest  */
   /* --accent-light: #b4552d;  --accent-dark: #f0a07c;   rust    */
@@ -41,7 +43,7 @@
   --label-tracking: 0.04em;
 
   /* ---- layout --------------------------------------------------------- */
-  --rule: 2px solid var(--ink);
+  --rule: 2px solid var(--heading);
   --edge: clamp(20px, 5vw, 56px);
   --wide: 960px;
   --measure: 64ch;
@@ -68,8 +70,10 @@ html[data-pack="serif"] {
 
 /* ---- dark mode (toggle in the footer) ---------------------------------- */
 html[data-theme="dark"] {
-  --paper: #141312;
-  --ink: #f3f2f2;
-  --surface: #1d1b19;
+  --paper: #10151f;
+  --ink: #eef1f6;
+  --surface: #10151f;
+  --heading: #cfdcf5;
+  --muted: #56657d;
   --accent: var(--accent-dark);
 }
