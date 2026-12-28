@@ -227,7 +227,7 @@ img { max-width: 100%; display: block; }
 
 /* ---- project write-up: question, what I did, finding -------------------- */
 .case { max-width: 600px; margin: 28px auto 0; text-align: left; }
-.case h2 {
+.case h3 {
   font-family: var(--font-display);
   font-weight: var(--title-weight);
   font-size: 19px;
@@ -314,21 +314,32 @@ img { max-width: 100%; display: block; }
 }
 .links a:hover { background: var(--heading); border-color: var(--heading); color: var(--paper); }
 
-/* ---- projects menu ------------------------------------------------------- */
-.menu { position: relative; }
-.menu summary { color: var(--accent); padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer; list-style: none; }
-.menu summary::-webkit-details-marker { display: none; }
-.menu summary::after { content: "+"; display: inline-block; margin-left: 6px; transition: transform .2s; }
-.menu[open] summary::after { transform: rotate(45deg); }
-.menu summary:hover, .menu summary.current, .menu[open] summary { border-bottom-color: var(--accent); }
-.menu-list {
-  position: absolute; z-index: 5; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-  min-width: 200px; background: var(--paper); border: var(--rule);
+/* ---- projects page: choice buttons --------------------------------------- */
+.choose { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: var(--wide); margin: 24px auto 0; text-align: left; }
+.choose button {
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; padding: 22px 26px;
+  border: 2px solid var(--accent); background: var(--paper); color: var(--accent); font-family: var(--font-body); font-size: 17px; text-align: left; cursor: pointer;
+  transition: background .2s, color .2s;
 }
-.nav .menu-list a { display: block; padding: 12px 16px; border: 0; }
-.nav .menu-list a + a { border-top: 1px solid var(--muted); }
-.nav .menu-list a:hover, .nav .menu-list a[aria-current="page"] { background: var(--heading); color: var(--paper); }
-.menu-list span { font-family: var(--font-label); font-weight: 400; margin-right: 6px; }
+.choose strong { font-family: var(--font-display); font-weight: var(--head-weight); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: var(--head-tracking); }
+.choose .pick-tools { grid-column: 2; }
+.choose button:hover { border-color: var(--heading); color: var(--heading); }
+.choose button[aria-selected="true"] { background: var(--heading); border-color: var(--heading); color: var(--paper); }
+
+/* ---- projects page: one project ------------------------------------------ */
+.project { padding-top: clamp(44px, 7vh, 72px); }
+.ready > .project:not(.on) { display: none; }
+.project > .wrap { max-width: calc(var(--wide) + 2 * var(--edge)); padding: 0 var(--edge); }
+.chapter p.question { font-size: 20px; }
+.chapter .part { font-family: var(--font-display); font-weight: var(--head-weight); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; letter-spacing: var(--head-tracking); color: var(--heading); margin: 64px 0 24px; }
+.tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: var(--rule); border-bottom: var(--rule); text-align: left; }
+.tools > div { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; }
+.tools > div + div { border-left: 1px solid var(--muted); }
+.tools h4 { font-family: var(--font-display); font-weight: var(--title-weight); font-size: 26px; line-height: 1.1; letter-spacing: var(--title-tracking); color: var(--heading); margin: 0; }
+.chapter .tools p { max-width: none; margin: 8px 0 20px; font-size: 16px; line-height: 1.5; }
+.tools .btn { margin-top: auto; font-size: 14px; padding: 10px 14px; }
+.tools + .case { margin-top: 56px; }
+.project .next { margin-top: clamp(56px, 9vh, 96px); }
 
 /* ---- project cards (home) ------------------------------------------------ */
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -340,7 +351,8 @@ img { max-width: 100%; display: block; }
 .card .big { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(52px, 7vw, 84px); line-height: 1; letter-spacing: var(--display-tracking); color: var(--accent); margin: 28px 0 10px; order: 1; }
 .card .card-text { order: 2; }
 .card .card-title { order: 0; font-family: var(--font-display); font-weight: var(--title-weight); font-size: 22px; line-height: 1.2; color: var(--heading); margin-top: 12px; }
-.card .card-go { order: 3; margin-top: auto; padding-top: 28px; font-weight: 600; color: var(--accent); }
+.card .card-tools { order: 3; margin-top: auto; padding-top: 28px; font-weight: 600; }
+.card .card-go { order: 4; padding-top: 4px; font-weight: 600; color: var(--accent); }
 .card-go span { display: inline-block; transition: transform .2s; }
 .card:hover, .card:focus-visible { background: var(--heading); border-color: var(--heading); color: var(--paper); }
 .card:hover .big, .card:hover .card-title, .card:hover .card-go,
@@ -452,10 +464,7 @@ img { max-width: 100%; display: block; }
 .facts dt { font-weight: 600; color: var(--heading); }
 .facts dd { margin: 0; }
 
-/* ---- project pages ------------------------------------------------------- */
-.page-head h1.long { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; max-width: 18ch; margin: 16px auto 0; }
-.page-head .kicker { max-width: none; margin: 0 auto; font-size: 13px; }
-.chapter > .explore-h { margin: 64px 0 24px; font-size: clamp(24px, 2.6vw, 32px); }
+/* ---- charts with buttons ------------------------------------------------- */
 .explorer .bars { margin-top: 28px; }
 .explorer .bars tbody { display: block; min-height: calc(var(--rows) * 33px); }
 .explorer .bars tr { display: grid; grid-template-columns: 188px 1fr; }
@@ -508,6 +517,12 @@ img { max-width: 100%; display: block; }
   .bars.wide-label th { width: 158px; }
   .explorer .bars tr { grid-template-columns: 158px 1fr; }
   .cards { grid-template-columns: 1fr; }
+  .choose { gap: 10px; }
+  .choose button { grid-template-columns: 1fr; padding: 14px; font-size: 15px; }
+  .choose .pick-tools { grid-column: 1; }
+  .tools { grid-auto-flow: row; }
+  .tools > div { padding: 22px 0; }
+  .tools > div + div { border-left: 0; border-top: 1px solid var(--muted); }
   .intro { grid-template-columns: 1fr; }
   .photo { max-width: 320px; width: calc(100% - 16px); }
   .journey { grid-template-columns: 1fr; }

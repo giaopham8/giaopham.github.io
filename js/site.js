@@ -1,19 +1,6 @@
-/* Menu, chart buttons, role lists and scroll effects. The pages also work
+/* Project choice, chart buttons, role lists and scroll effects. The pages also work
    without this file, and movement is off for visitors who prefer less of it. */
 (function () {
-  /* ---- Financial Projects menu: close on Escape or a click elsewhere ------ */
-  var menu = document.querySelector('.menu');
-  if (menu) {
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target)) menu.open = false;
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !menu.open) return;
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    });
-  }
-
   /* ---- Charts: each button group picks one part of the view's key --------- */
   document.querySelectorAll('[data-explorer]').forEach(function (box) {
     var views = JSON.parse(box.querySelector('script').textContent);
@@ -56,11 +43,15 @@
     });
   });
 
-  /* ---- Lists beside a detail panel (roles, challenges) -------------------- */
+  /* ---- Choose one panel (projects, roles, challenges) ---------------------- */
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
     var panels = Array.prototype.slice.call(box.querySelectorAll('[role="tabpanel"]'));
 
+    function pick(i) {
+      show(i);
+      if (tabs[i].dataset.hash) history.replaceState(null, '', '#' + tabs[i].dataset.hash);
+    }
     function show(i) {
       tabs.forEach(function (t, k) {
         t.setAttribute('aria-selected', k === i ? 'true' : 'false');
@@ -69,18 +60,29 @@
       });
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('click', function () { pick(i); });
       t.addEventListener('keydown', function (e) {
         var move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (!move) return;
         e.preventDefault();
         var next = (i + move + tabs.length) % tabs.length;
-        show(next);
+        pick(next);
         tabs[next].focus();
       });
     });
     box.classList.add('ready');
     show(0);
+
+    /* projects also answer to an address such as projects.html#inditex */
+    function fromAddress() {
+      tabs.forEach(function (t, i) {
+        if (t.dataset.hash && location.hash === '#' + t.dataset.hash) show(i);
+      });
+    }
+    if (tabs[0].dataset.hash) {
+      fromAddress();
+      window.addEventListener('hashchange', function () { fromAddress(); window.scrollTo(0, 0); });
+    }
   });
 
   /* ---- Dots at the side: mark the section in view ------------------------- */
