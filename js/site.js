@@ -108,6 +108,49 @@
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  /* ---- About: one turn of the wheel moves one screen ----------------------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  if (pages.length) {
+    var roomy = window.matchMedia('(min-width: 721px) and (min-height: 481px)');
+    var started = -9999;
+    var last = 0;
+    var size = 0;
+    var same = 0;
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.shiftKey || !e.deltaY || !roomy.matches) return;
+      var now = e.timeStamp;
+      var quiet = now - last;
+      var d = Math.abs(e.deltaY);
+      same = d === size ? same + 1 : 0;
+      /* turned again: after a rest, a stronger push, or the steady clicks of a mouse wheel */
+      var again = quiet >= 120 || (d > 15 && d > size * 1.3) || (d >= 100 && same >= 3);
+      last = now;
+      size = d;
+      if (now - started < 700 || !again) {
+        e.preventDefault();
+        return;
+      }
+      var bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      var stops = pages.map(function (p) { return p.offsetTop - bar; });
+      stops[0] = 0;
+      var at = 0;
+      stops.forEach(function (s, i) { if (s <= window.scrollY + 3) at = i; });
+      var page = pages[at];
+      var next = at + 1;
+      if (e.deltaY > 0) {
+        /* a part taller than the screen scrolls normally to its end first */
+        if (page.offsetTop + page.offsetHeight > window.scrollY + window.innerHeight + 3) return;
+      } else {
+        if (window.scrollY > stops[at] + 3) return;
+        next = at - 1;
+      }
+      if (next < 0 || next >= stops.length) return;
+      e.preventDefault();
+      started = now;
+      window.scrollTo({ top: stops[next], behavior: 'smooth' });
+    }, { passive: false });
+  }
+
   /* ---- Content slides in when first seen ------------------------------------ */
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html class="paged" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <!-- After changing a css or js file, raise the number after ?v= on every page, so browsers load the new file -->
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/site.css?v=3">
-<script src="js/theme.js?v=3"></script>
-<script src="js/site.js?v=3" defer></script>
+<link rel="stylesheet" href="css/tokens.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=4">
+<script src="js/theme.js?v=4"></script>
+<script src="js/site.js?v=4" defer></script>
 </head>
 <body>
 
@@ -26,20 +26,6 @@
 </nav>
 
 <main>
-  <header class="intro" id="top">
-    <div class="intro-text">
-      <p class="kicker">Made in Vietnam. Shining in Germany.</p>
-      <h1><span>A bit</span> about me.</h1>
-      <hr class="short-rule">
-      <p>I’m a Vietnamese master’s student based in Germany, studying Economics and Finance.</p>
-      <p>I have learned how money moves through an economy, and how to turn raw figures into something people can act on. AI can now analyse those figures in seconds. So what still draws me to finance?</p>
-      <p>A spreadsheet can show how much someone has invested. It takes a conversation to understand why they believe in the project, or what risk keeps them up at night. As a financial analyst, I want to use AI to explore the numbers and bring that human understanding to the decisions I make.</p>
-      <p><strong>The numbers spark my curiosity. But what matters more to me is understanding the business behind them and the people who make it work.</strong></p>
-    </div>
-    <!-- PHOTO: add your picture to the images folder as profile.jpg and it appears here. Until then, the frame shows your initials. -->
-    <figure class="photo"><span aria-hidden="true">GP</span><img src="images/profile.jpg" alt="Portrait of Giao Pham" width="640" height="800" onerror="this.remove()"></figure>
-  </header>
-
   <nav class="dots" aria-label="On this page">
     <a href="#top"><span>About me</span></a>
     <a href="#roles"><span>Roles</span></a>
@@ -48,7 +34,26 @@
     <a href="#contact"><span>Contact</span></a>
   </nav>
 
-  <section class="section" id="roles" aria-labelledby="roles-h">
+  <!-- ============ TOP ============ -->
+  <div class="page" id="top"><div class="page-in">
+  <header class="intro">
+    <div class="intro-text">
+      <p class="kicker">Made in Vietnam. Shining in Germany.</p>
+      <h1><span>A bit</span> about me.</h1>
+      <hr class="short-rule">
+      <p>I’m a Vietnamese master’s student based in Germany, studying Economics and Finance.</p>
+      <p>I come from a small city in a small country. Moving to a much bigger country, I had to figure things out on my own. And I did. Whatever comes next, I know I’ll find my way.</p>
+      <p><strong>I love finance. The numbers spark my curiosity, but what matters more to me is understanding the business behind them and the people who make it work.</strong></p>
+    </div>
+    <!-- PHOTO: add your picture to the images folder as profile.jpg and it appears here. Until then, the frame shows your initials. -->
+    <figure class="photo"><span aria-hidden="true">GP</span><img src="images/profile.jpg" alt="Portrait of Giao Pham" width="640" height="800" onerror="this.remove()"></figure>
+  </header>
+  <a class="down" href="#roles">Roles along the way <span aria-hidden="true">↓</span></a>
+  </div></div>
+
+  <!-- ============ ROLES ============ -->
+  <div class="page" id="roles"><div class="page-in">
+  <section class="section" aria-labelledby="roles-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="roles-h">Roles along the way</h2>
@@ -79,8 +84,11 @@
       </div>
     </div>
   </section>
+  </div></div>
 
-  <section class="section" id="education" aria-labelledby="education-h">
+  <!-- ============ EDUCATION ============ -->
+  <div class="page" id="education"><div class="page-in">
+  <section class="section" aria-labelledby="education-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="education-h">Education</h2>
@@ -101,8 +109,11 @@
       </div>
     </div>
   </section>
+  </div></div>
 
-  <section class="section" id="challenges" aria-labelledby="challenges-h">
+  <!-- ============ CHALLENGES ============ -->
+  <div class="page" id="challenges"><div class="page-in">
+  <section class="section" aria-labelledby="challenges-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="challenges-h">Challenges I took on</h2>
@@ -137,7 +148,10 @@
       </div>
     </div>
   </section>
+  </div></div>
 
+  <!-- ============ CONTACT ============ -->
+  <div class="page" id="contact"><div class="page-in">
   <section class="section" id="skills" aria-labelledby="skills-h">
     <div class="wrap">
       <div class="section-head">
@@ -151,8 +165,7 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact" aria-labelledby="contact-h">
+  <section class="section" aria-labelledby="contact-h">
     <div class="wrap" style="text-align:center">
       <div class="section-head" style="margin-bottom:20px">
         <h2 id="contact-h">Let’s talk</h2>
@@ -165,6 +178,7 @@
       </div>
     </div>
   </section>
+  </div></div>
 </main>
 
 <footer class="foot">
