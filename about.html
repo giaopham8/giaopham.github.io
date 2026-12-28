@@ -9,18 +9,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css">
-<script src="js/theme.js"></script>
-<script src="js/site.js" defer></script>
+<!-- After changing a css or js file, raise the number after ?v= on every page, so browsers load the new file -->
+<link rel="stylesheet" href="css/tokens.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=2">
+<script src="js/theme.js?v=2"></script>
+<script src="js/site.js?v=2" defer></script>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <a class="nav-name" href="index.html">Giao Pham</a>
   <a href="index.html">Home</a>
-  <a href="projects.html">Financial Projects</a>
   <a href="about.html" aria-current="page">About</a>
+  <a href="projects.html">Financial Projects</a>
   <a href="research.html">Research</a>
 </nav>
 
@@ -33,18 +34,11 @@
       <p>I’m a Vietnamese master’s student based in Germany, studying Economics and Finance.</p>
       <p>I have learned how money moves through an economy, and how to turn raw figures into something people can act on. AI can now analyse those figures in seconds. So what still draws me to finance?</p>
       <p>A spreadsheet can show how much someone has invested. It takes a conversation to understand why they believe in the project, or what risk keeps them up at night. As a financial analyst, I want to use AI to explore the numbers and bring that human understanding to the decisions I make.</p>
-      <p>For me, the numbers are where the curiosity starts. What matters more is understanding the business behind them and the people who make it work.</p>
+      <p><strong>The numbers spark my curiosity. But what matters more to me is understanding the business behind them and the people who make it work.</strong></p>
     </div>
     <!-- PHOTO: add your picture to the images folder as profile.jpg and it appears here. Until then, the frame shows your initials. -->
     <figure class="photo"><span aria-hidden="true">GP</span><img src="images/profile.jpg" alt="Portrait of Giao Pham" width="640" height="800" onerror="this.remove()"></figure>
   </header>
-
-  <!-- ============ JOURNEY ============ -->
-  <ol class="journey" aria-label="My journey">
-    <li><span class="year">2021</span><strong>Ho Chi Minh City</strong><span>Bachelor’s in International Finance</span></li>
-    <li><span class="year">2025</span><strong>Ho Chi Minh City</strong><span>First roles in finance and research</span></li>
-    <li><span class="year">Now</span><strong>Kleve</strong><span>Master’s in Economics &amp; Finance</span></li>
-  </ol>
 
   <nav class="dots" aria-label="On this page">
     <a href="#top"><span>About me</span></a>
@@ -152,7 +146,7 @@
       </div>
       <dl class="facts">
         <div><dt>Software</dt><dd>Advanced Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python</dd></div>
-        <div><dt>Languages</dt><dd>English (very good), German (B1), Vietnamese (native)</dd></div>
+        <div><dt>Languages</dt><dd>English (C1), German (B1), Vietnamese (native)</dd></div>
       </dl>
     </div>
   </section>
