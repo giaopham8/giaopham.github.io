@@ -239,14 +239,19 @@ img { max-width: 100%; display: block; }
 .case ul { margin: 6px 0 0; padding-left: 20px; }
 .case li + li { margin-top: 6px; }
 
-/* ---- bar comparison: a real table, so it reads without the bars ---------- */
+/* ---- bar charts: real tables, so they read without the bars --------------
+   Each bar takes --w (length) and, where bars can be negative, --s (start),
+   both as a share of the plot width. Blue bars are the ones the text is about. */
 .bars { width: 100%; max-width: 600px; margin: 32px auto 0; border-collapse: collapse; text-align: left; font-size: 15px; }
-.bars caption { text-align: left; font-weight: 600; color: var(--heading); padding-bottom: 8px; }
-.bars th { width: 130px; font-weight: 400; padding: 5px 12px 5px 0; white-space: nowrap; }
+.bars caption, .figures caption { text-align: left; font-weight: 600; color: var(--heading); padding-bottom: 8px; }
+.bars th { width: 116px; font-weight: 400; padding: 5px 12px 5px 0; white-space: nowrap; }
+.bars.wide-label th { width: 188px; }
 .bars td { padding: 5px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars .group:not(:first-child) > * { padding-top: 16px; }
 .bar {
   display: inline-block;
-  width: calc(var(--v) / 20.1 * (100% - 60px));   /* longest bar = 20.1 */
+  width: calc(var(--w) * (100% - 72px));
+  margin-left: calc(var(--s, 0) * (100% - 72px));
   height: 18px;
   margin-right: 10px;
   vertical-align: -4px;
@@ -254,6 +259,13 @@ img { max-width: 100%; display: block; }
 }
 .bars .lead .bar { background: var(--accent); }
 .bars .lead th, .bars .lead td { font-weight: 700; }
+
+/* ---- key figures table --------------------------------------------------- */
+.figures { width: 100%; max-width: 600px; margin: 36px auto 0; border-collapse: collapse; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
+.figures th, .figures td { padding: 7px 0 7px 12px; font-weight: 400; vertical-align: bottom; }
+.figures thead th { font-weight: 600; }
+.figures tbody th { text-align: left; padding-left: 0; }
+.figures tbody tr { border-top: 1px solid var(--muted); }
 .entry p.note, .chapter p.note { max-width: 600px; margin: 8px auto 0; font-size: 14px; line-height: 1.45; text-align: left; }
 
 /* ---- buttons ------------------------------------------------------------ */
@@ -311,10 +323,10 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--accent);
   padding: 5px 11px;
 }
-.links a:hover { background: var(--ink); color: var(--paper); }
+.links a:hover { background: var(--heading); border-color: var(--heading); color: var(--paper); }
 
 /* ---- footer ------------------------------------------------------------- */
 .foot {
@@ -354,5 +366,7 @@ img { max-width: 100%; display: block; }
   .cols3 { grid-template-columns: 1fr; }
   body { font-size: 16px; }
   .nav { gap: 10px 14px; }
-  .bars th { width: 108px; }
+  .bars th { width: 96px; }
+  .bars.wide-label th { width: 158px; }
+  .bars, .figures { font-size: 14px; }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Projects · Giao Pham</title>
-<meta name="description" content="Financial projects by Giao Pham: Inditex peer analysis and research on sovereign credit ratings.">
+<meta name="description" content="Financial projects by Giao Pham: an FP&amp;A budget, forecast and variance model, and a financial analysis of Inditex.">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,49 +34,84 @@
     <div class="wrap">
       <!-- Each .chapter is one project. Copy a block to add one. -->
       <div class="chapters">
-        <article class="chapter" id="inditex">
-          <p class="when">Financial analysis · Master’s coursework</p>
-          <h2>Inditex: profitability against two global peers</h2>
+        <article class="chapter" id="superstore">
+          <p class="when">FP&amp;A · Independent project</p>
+          <h2>Superstore: budget, forecast and variance model</h2>
           <div class="case">
             <h3>Business question</h3>
-            <p>How does Inditex, the owner of Zara, compare with H&amp;M Group and Fast Retailing on growth, margins, inventory turnover and liquidity?</p>
+            <p>Is the company on track to meet its FY2017 profit budget, and where is it losing profit? The sales data is the public Sample Superstore dataset, and the budget is a simulated plan.</p>
             <h3>What I did</h3>
             <ul>
-              <li>Benchmarked the three companies in Excel over FY2023 – FY2025, using their audited financial statements.</li>
-              <li>Compared growth, margins, inventory turnover and liquidity.</li>
-              <li>Took differences in business model and cost accounting into account when comparing inventory efficiency.</li>
+              <li>Built an Excel model that budgets revenue and profit for three product categories, compares nine months of actuals with the budget, and forecasts the last three months.</li>
+              <li>Split the profit variance into sales and margin effects, and compared base, upside and downside scenarios.</li>
+              <li>Automated the data refresh with Power Query and the PDF export with VBA, and added 50+ checks.</li>
+              <li>Built a four-page Power BI report on the same figures.</li>
             </ul>
             <h3>Finding</h3>
-            <p>Inditex was the most profitable of the three, with a 20.1% operating margin in FY2025. I linked this to its proximity sourcing and rapid replenishment.</p>
+            <p>Sales discounted above 20% lost $23.4k on 13% of revenue, while total profit was $66.0k. I recommended requiring approval for discounts above 20%.</p>
           </div>
           <table class="bars">
-            <caption>Operating margin, FY2025</caption>
+            <caption>Profit by discount level, January to September 2017</caption>
             <tbody>
-              <tr class="lead"><th scope="row">Inditex</th><td><span class="bar" style="--v:20.1"></span>20.1%</td></tr>
-              <tr><th scope="row">Fast Retailing</th><td><span class="bar" style="--v:16.6"></span>16.6%</td></tr>
-              <tr><th scope="row">H&amp;M Group</th><td><span class="bar" style="--v:8.1"></span>8.1%</td></tr>
+              <tr><th scope="row">No discount</th><td><span class="bar" style="--s:0.237;--w:0.763"></span>$66.4k</td></tr>
+              <tr><th scope="row">Up to 10%</th><td><span class="bar" style="--s:0.237;--w:0.030"></span>$2.6k</td></tr>
+              <tr><th scope="row">10 – 20%</th><td><span class="bar" style="--s:0.237;--w:0.233"></span>$20.3k</td></tr>
+              <tr class="lead"><th scope="row">20 – 30%</th><td><span class="bar" style="--s:0.205;--w:0.032"></span>−$2.8k</td></tr>
+              <tr class="lead"><th scope="row">Over 30%</th><td><span class="bar" style="--s:0.000;--w:0.237"></span>−$20.6k</td></tr>
             </tbody>
           </table>
-          <p class="note">Calculated from company financial statements. The three financial years end in different months.</p>
-          <div class="tags"><span class="tag">Excel</span><span class="tag">Benchmarking</span><span class="tag">Ratios</span></div>
+          <p class="note">Public Sample Superstore sales data with a simulated budget. The link between discounts and losses is an association, not proof of cause.</p>
+          <table class="figures">
+            <caption>Budget against actual and forecast</caption>
+            <thead><tr><td></td><th scope="col">Budget</th><th scope="col">Result</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Revenue, Jan – Sep</th><td>$417.1k</td><td>$453.2k</td><td>+8.6%</td></tr>
+              <tr><th scope="row">Profit, Jan – Sep</th><td>$57.8k</td><td>$66.0k</td><td>+14.1%</td></tr>
+              <tr><th scope="row">Full-year profit, forecast</th><td>$93.6k</td><td>$107.1k</td><td>+14.4%</td></tr>
+            </tbody>
+          </table>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">VBA</span></div>
         </article>
 
-        <article class="chapter" id="sovereign-ratings">
-          <p class="when">Research · Master’s coursework</p>
-          <h2>ESG, human development and sovereign credit ratings</h2>
+        <article class="chapter" id="inditex">
+          <p class="when">Financial analysis · Individual coursework</p>
+          <h2>Inditex: profitability, cash and peers</h2>
           <div class="case">
             <h3>Business question</h3>
-            <p>Which environmental, social, governance and human development factors are associated with a stronger sovereign credit rating?</p>
+            <p>Is Inditex, the owner of Zara, more profitable than H&amp;M Group and Fast Retailing, and does the profit turn into cash?</p>
             <h3>What I did</h3>
             <ul>
-              <li>Built separate environmental, social and governance measures from 15 World Bank indicators.</li>
-              <li>Ran fixed-effects panel regressions in Stata on S&amp;P ratings for 50 countries from 2005 to 2021.</li>
-              <li>Compared advanced economies with emerging and developing economies.</li>
+              <li>Analysed Inditex’s financial statements for FY2023 – FY2025: growth, cost structure, working capital, cash flow and financing.</li>
+              <li>Compared growth, margins, inventory turnover and liquidity with H&amp;M Group and Fast Retailing.</li>
+              <li>Built the tables and charts in a linked Excel workbook and wrote the case study.</li>
             </ul>
             <h3>Finding</h3>
-            <p>Stronger governance was associated with higher credit ratings in both groups of countries.</p>
+            <p>Inditex had the highest operating margin of the three, but its free cash flow no longer covered its dividend. Cover fell from 1.35 times in FY2023 to 0.90 times in FY2025.</p>
           </div>
-          <div class="tags"><span class="tag">Stata</span><span class="tag">Panel data</span><span class="tag">Ratings</span></div>
+          <table class="bars wide-label">
+            <caption>Inditex free cash flow and dividends paid, € million</caption>
+            <tbody>
+              <tr class="lead group"><th scope="row">FY2023 free cash flow</th><td><span class="bar" style="--w:0.967"></span>5,062</td></tr>
+              <tr><th scope="row">FY2023 dividends</th><td><span class="bar" style="--w:0.715"></span>3,744</td></tr>
+              <tr class="lead group"><th scope="row">FY2024 free cash flow</th><td><span class="bar" style="--w:0.920"></span>4,814</td></tr>
+              <tr><th scope="row">FY2024 dividends</th><td><span class="bar" style="--w:0.916"></span>4,797</td></tr>
+              <tr class="lead group"><th scope="row">FY2025 free cash flow</th><td><span class="bar" style="--w:0.895"></span>4,686</td></tr>
+              <tr><th scope="row">FY2025 dividends</th><td><span class="bar" style="--w:1.000"></span>5,235</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Source: Inditex annual accounts. FY2025 ended on 31 January 2026.</p>
+          <table class="figures">
+            <caption>Inditex and peers, FY2025</caption>
+            <thead><tr><td></td><th scope="col">Inditex</th><th scope="col">H&amp;M</th><th scope="col">Fast Retailing</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Operating margin</th><td>20.1%</td><td>8.1%</td><td>16.6%</td></tr>
+              <tr><th scope="row">Revenue growth</th><td>3.2%</td><td>−2.6%</td><td>9.6%</td></tr>
+              <tr><th scope="row">Inventory turnover</th><td>5.1x</td><td>2.8x</td><td>3.2x</td></tr>
+              <tr><th scope="row">Current ratio</th><td>1.5x</td><td>1.2x</td><td>2.8x</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Financial years end in different months. Growth is in each company’s own reporting currency.</p>
+          <div class="links"><a href="files/inditex-case-study.pdf">Case study (PDF)</a><a href="files/inditex-tables-and-charts.xlsx">Workbook (Excel)</a></div>
         </article>
       </div>
     </div>
