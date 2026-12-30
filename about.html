@@ -1,197 +1,205 @@
 <!doctype html>
-<html class="paged" lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Giao Pham</title>
 <meta name="description" content="About Giao Pham, a Vietnamese master’s student in Economics and Finance based in Germany.">
+<meta property="og:title" content="About · Giao Pham">
+<meta property="og:description" content="About Giao Pham, a Vietnamese master’s student in Economics and Finance based in Germany.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3a1115">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="preload" href="fonts/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- After changing a css or js file, raise the number after ?v= on every page, so browsers load the new file -->
-<link rel="stylesheet" href="css/tokens.css?v=5">
-<link rel="stylesheet" href="css/site.css?v=5">
-<script src="js/theme.js?v=5"></script>
-<script src="js/site.js?v=5" defer></script>
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=6">
+<script src="js/theme.js?v=6"></script>
+<script src="js/site.js?v=6" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Main">
-  <a class="nav-name" href="index.html">Giao Pham</a>
-  <a href="index.html">Home</a>
-  <a href="about.html" aria-current="page">About</a>
-  <a href="projects.html">Financial Projects</a>
-  <a href="research.html">Research</a>
+<nav class="nav lacquer" aria-label="Main">
+  <div>
+    <a class="nav-name" href="index.html">Giao Pham</a>
+    <span class="nav-break"></span>
+    <a href="index.html">Home</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="projects.html">Financial Projects</a>
+    <a href="research.html">Research</a>
+    <button type="button" class="toggle" data-theme-toggle aria-label="Switch to dark colours"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.2a6.8 6.8 0 0 0 0 13.6z" fill="currentColor"/></svg></button>
+  </div>
 </nav>
 
-<main>
-  <nav class="dots" aria-label="On this page">
-    <a href="#top"><span>About me</span></a>
-    <a href="#roles"><span>Roles</span></a>
-    <a href="#education"><span>Education</span></a>
-    <a href="#challenges"><span>Challenges</span></a>
-    <a href="#contact"><span>Contact</span></a>
-  </nav>
+<main id="main">
+<nav class="dots" aria-label="On this page" data-spy>
+  <a href="#top"><span>About me</span></a>
+  <a href="#path"><span>My path</span></a>
+  <a href="#roles"><span>Roles</span></a>
+  <a href="#education"><span>Education</span></a>
+  <a href="#challenges"><span>Challenges</span></a>
+  <a href="#skills"><span>Tools and languages</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
 
-  <!-- ============ TOP ============ -->
-  <div class="page" id="top"><div class="page-in">
-  <header class="intro">
-    <div class="intro-text">
-      <p class="kicker">Made in Vietnam. Shining in Germany.</p>
-      <h1><span>A bit</span> about me.</h1>
-      <hr class="short-rule">
+<div class="has-path">
+<!-- ============ TOP ============ -->
+<header class="wrap intro" id="top">
+  <div>
+    <p class="from">Made in Vietnam. Shining in Germany.</p>
+    <h1><span>A bit</span> about me.</h1>
+    <div class="bio">
       <p>I’m a Vietnamese master’s student based in Germany, studying Economics and Finance.</p>
       <p>I come from a small city in a small country. Moving to a much bigger country, I had to figure things out on my own. And I did.</p>
       <p><strong>Whatever comes next, I know I’ll find my way.</strong></p>
-      <p><em>I love finance. The numbers spark my curiosity, but what matters more to me is understanding the business behind them and the people who make it work.</em></p>
+      <p>I love finance. The numbers spark my curiosity, but what matters more to me is understanding the business behind them and the people who make it work.</p>
     </div>
-    <!-- PHOTO: add your picture to the images folder as profile.jpg and it appears here. Until then, the frame shows your initials. -->
-    <figure class="photo"><span aria-hidden="true">GP</span><img src="images/profile.jpg" alt="Portrait of Giao Pham" width="640" height="800" onerror="this.remove()"></figure>
-  </header>
-  <a class="down" href="#roles">Roles along the way <span aria-hidden="true">↓</span></a>
-  </div></div>
+  </div>
+  <figure class="photo polish"><span><img src="images/profile-720.webp" srcset="images/profile-440.webp 440w, images/profile-720.webp 720w" sizes="(max-width: 960px) 300px, 400px" alt="Portrait of Giao Pham" width="720" height="900"></span></figure>
+</header>
 
-  <!-- ============ ROLES ============ -->
-  <div class="page" id="roles"><div class="page-in">
-  <section class="section" aria-labelledby="roles-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="roles-h">Roles along the way</h2>
-        <hr class="short-rule">
-      </div>
-      <div class="tabs" data-tabs>
-        <div class="tab-list" role="tablist" aria-label="Roles" aria-orientation="vertical">
-          <button type="button" role="tab" id="role-tab-1" aria-controls="role-1" aria-selected="true"><span class="num">(01)</span> Financial Analyst Intern</button>
-          <button type="button" role="tab" id="role-tab-2" aria-controls="role-2" aria-selected="false"><span class="num">(02)</span> Research Assistant</button>
-        </div>
-        <div class="tab-panels">
-          <div role="tabpanel" id="role-1" aria-labelledby="role-tab-1">
-            <p class="when">07/2025 – 12/2025</p>
-            <h3>Financial Analyst Intern</h3>
-            <p class="org">Sai Gon - Ha Noi Securities Joint Stock Company, Ho Chi Minh City</p>
-            <ul>
-              <li>Analysed companies’ financial performance in the context of market trends, and turned key metrics into investment insights for internal decision-makers.</li>
-              <li>Evaluated growth potential in the steel, retail and household goods sectors by comparing market trends, competition and the factors shaping each sector’s outlook.</li>
-            </ul>
-          </div>
-          <div role="tabpanel" id="role-2" aria-labelledby="role-tab-2">
-            <p class="when">01/2025 – 01/2026</p>
-            <h3>Research Assistant</h3>
-            <p class="org">University of Economics Ho Chi Minh City (UEH), Vietnam</p>
-            <p>Assessed ESG disclosures in the annual reports of 100+ Vietnamese listed companies across 11 industries, and compiled the scores into a dataset for peer comparison.</p>
-          </div>
-        </div>
+<!-- ============ PATH ============ -->
+<section class="section" id="path" aria-labelledby="path-h" data-stop="first" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="sr" id="path-h">My path from 2021 to 2028</h2>
+    <div class="years polish">
+      <div class="years-grid">
+        <div class="years-axis" aria-hidden="true"><span style="--a:2022">2022</span><span style="--a:2023">2023</span><span style="--a:2024">2024</span><span style="--a:2025">2025</span><span style="--a:2026">2026</span><span style="--a:2027">2027</span><span style="--a:2028">2028</span></div>
+        <div class="lane"><a href="#education" style="--a:2021.75;--b:2025">BSc in International Finance, UEH</a><a href="#education" style="--a:2026.75;--b:2028.8">MSc, Rhein-Waal</a></div>
+        <div class="lane"><a class="thin" href="#role-2" aria-label="Research Assistant, January 2025 to January 2026" style="--a:2025;--b:2026.08"></a><span class="out before" style="--a:2025" aria-hidden="true">Research Assistant</span></div>
+        <div class="lane"><a class="thin" href="#role-1" aria-label="Financial Analyst Intern, July to December 2025" style="--a:2025.5;--b:2026"></a><span class="out before" style="--a:2025.5" aria-hidden="true">Financial Analyst Intern</span></div>
+        <div class="lane"><a class="dot" href="#chal-4" data-tip="2024: ACCA Finhack Virtual, winning team" aria-label="ACCA Finhack Virtual, 2024" style="--a:2024.33"></a><a class="dot" href="#chal-3" data-tip="2024: Next Trainee Challenge, First Runner-Up" aria-label="Next Trainee Challenge, 2024" style="--a:2024.66"></a><a class="dot" href="#chal-2" data-tip="2025: TEEP@AsiaPlus Program, one of 40 from 500" aria-label="TEEP@AsiaPlus Program, 2025" style="--a:2025.5"></a><a class="dot" href="#chal-1" data-tip="Nov 2026: CBS Global Case Competition, top 9%" aria-label="CBS Global Case Competition, November 2026" style="--a:2026.87"></a><span class="out" style="--a:2027" aria-hidden="true">Challenges</span></div>
+        <div class="now" hidden aria-hidden="true"><b>Today</b></div>
       </div>
     </div>
-  </section>
-  </div></div>
+  </div>
+</section>
 
-  <!-- ============ EDUCATION ============ -->
-  <div class="page" id="education"><div class="page-in">
-  <section class="section" aria-labelledby="education-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="education-h">Education</h2>
-        <hr class="short-rule">
+<!-- ============ ROLES ============ -->
+<section class="section" id="roles" aria-labelledby="roles-h" data-stop>
+  <div class="wrap">
+    <div class="section-head"><h2 id="roles-h">Roles along the way</h2></div>
+    <div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Roles" aria-orientation="vertical">
+        <button type="button" role="tab" id="role-tab-1" aria-controls="role-1" aria-selected="true">Financial Analyst Intern</button>
+        <button type="button" role="tab" id="role-tab-2" aria-controls="role-2" aria-selected="false">Research Assistant</button>
       </div>
-      <div class="edu">
-        <div>
-          <p class="edu-year">2026 – 2028</p>
-          <h3>MSc in Economics &amp; Finance</h3>
-          <p>Rhein-Waal University of Applied Sciences, Kleve, Germany</p>
+      <div class="tab-panels">
+        <div role="tabpanel" id="role-1" aria-labelledby="role-tab-1">
+          <p class="when">07/2025 – 12/2025</p>
+          <h3>Financial Analyst Intern</h3>
+          <p class="org">Sai Gon - Ha Noi Securities Joint Stock Company, Ho Chi Minh City</p>
+          <ul>
+            <li>Analysed companies’ financial performance in the context of market trends, and turned key metrics into investment insights for internal decision-makers.</li>
+            <li>Evaluated growth potential in the steel, retail and household goods sectors by comparing market trends, competition and the factors shaping each sector’s outlook.</li>
+          </ul>
         </div>
-        <div>
-          <p class="edu-year">2021 – 2024</p>
-          <h3>BSc in International Finance</h3>
-          <p>University of Economics Ho Chi Minh City (UEH), Vietnam</p>
-          <p>Final grade: 1.2 in the German grading system</p>
+        <div role="tabpanel" id="role-2" aria-labelledby="role-tab-2">
+          <p class="when">01/2025 – 01/2026</p>
+          <h3>Research Assistant</h3>
+          <p class="org">University of Economics Ho Chi Minh City (UEH), Vietnam</p>
+          <p>Assessed ESG disclosures in the annual reports of 100+ Vietnamese listed companies across 11 industries, and compiled the scores into a dataset for peer comparison.</p>
         </div>
       </div>
     </div>
-  </section>
-  </div></div>
+  </div>
+</section>
 
-  <!-- ============ CHALLENGES ============ -->
-  <div class="page" id="challenges"><div class="page-in">
-  <section class="section" aria-labelledby="challenges-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="challenges-h">Challenges I took on</h2>
-        <hr class="short-rule">
+<!-- ============ EDUCATION ============ -->
+<section class="section" id="education" aria-labelledby="education-h" data-stop>
+  <div class="wrap">
+    <div class="section-head"><h2 id="education-h">Education</h2></div>
+    <div class="edu">
+      <div>
+        <p class="edu-year">2026 – 2028</p>
+        <h3>MSc in Economics &amp; Finance</h3>
+        <p>Rhein-Waal University of Applied Sciences, Kleve, Germany</p>
       </div>
-      <div class="tabs" data-tabs>
-        <div class="tab-list" role="tablist" aria-label="Challenges" aria-orientation="vertical">
-          <button type="button" role="tab" id="chal-tab-1" aria-controls="chal-1" aria-selected="true"><span class="num">(01)</span> CBS Global Case Competition</button>
-          <button type="button" role="tab" id="chal-tab-2" aria-controls="chal-2" aria-selected="false"><span class="num">(02)</span> TEEP@AsiaPlus Program</button>
-          <button type="button" role="tab" id="chal-tab-3" aria-controls="chal-3" aria-selected="false"><span class="num">(03)</span> Next Trainee Challenge</button>
-          <button type="button" role="tab" id="chal-tab-4" aria-controls="chal-4" aria-selected="false"><span class="num">(04)</span> ACCA Finhack Virtual</button>
+      <div>
+        <p class="edu-year">2021 – 2024</p>
+        <h3>BSc in International Finance</h3>
+        <p>University of Economics Ho Chi Minh City (UEH), Vietnam</p>
+        <p>Final grade: 1.2 in the German grading system</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHALLENGES ============ -->
+<section class="section" id="challenges" aria-labelledby="challenges-h" data-stop>
+  <div class="wrap">
+    <div class="section-head"><h2 id="challenges-h">Challenges I took on</h2></div>
+    <div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Challenges" aria-orientation="vertical">
+        <button type="button" role="tab" id="chal-tab-1" aria-controls="chal-1" aria-selected="true">CBS Global Case Competition</button>
+        <button type="button" role="tab" id="chal-tab-2" aria-controls="chal-2" aria-selected="false">TEEP@AsiaPlus Program</button>
+        <button type="button" role="tab" id="chal-tab-3" aria-controls="chal-3" aria-selected="false">Next Trainee Challenge</button>
+        <button type="button" role="tab" id="chal-tab-4" aria-controls="chal-4" aria-selected="false">ACCA Finhack Virtual</button>
+      </div>
+      <div class="tab-panels">
+        <div role="tabpanel" id="chal-1" aria-labelledby="chal-tab-1">
+          <p class="when">Nov 2026</p>
+          <h3>Top 9% – CBS Global Case Competition</h3>
+          <p class="org">Copenhagen Business School</p>
+          <p>Achieved 45/50 overall, with perfect scores in Analysis and Solution (10/10 each). Recognised for evidence-based market analysis and a commercially grounded differentiation strategy for ROCKWOOL.</p>
         </div>
-        <div class="tab-panels">
-          <div role="tabpanel" id="chal-1" aria-labelledby="chal-tab-1">
-            <p class="when">Nov 2026</p>
-            <h3>Top 9% – CBS Global Case Competition</h3>
-            <p class="org">Copenhagen Business School</p>
-            <p>Achieved 45/50 overall, with perfect scores in Analysis and Solution (10/10 each). Recognised for evidence-based market analysis and a commercially grounded differentiation strategy for ROCKWOOL.</p>
-          </div>
-          <div role="tabpanel" id="chal-2" aria-labelledby="chal-tab-2">
-            <p class="when">2025 · Candidate</p>
-            <h3>TEEP@AsiaPlus Program</h3>
-            <p class="org">NSYSU, Taiwan</p>
-            <p>One of 40 people selected from 500 applicants (8%) for a 12-week consulting program organised by the Taiwan Ministry of Education.</p>
-          </div>
-          <div role="tabpanel" id="chal-3" aria-labelledby="chal-tab-3">
-            <p class="when">2024 · First Runner-Up</p>
-            <h3>Next Trainee Challenge</h3>
-            <p class="org">Nationwide, 1,000+ participants</p>
-            <p>Finance Lead in the business case round. I built the financial projections, evaluated whether the investment was feasible and supported the strategic recommendations.</p>
-          </div>
-          <div role="tabpanel" id="chal-4" aria-labelledby="chal-tab-4">
-            <p class="when">2024 · Winning team</p>
-            <h3>ACCA Finhack Virtual</h3>
-            <p class="org">Nationwide, 1,400 participants</p>
-            <p>Analysed the financial feasibility and operational risks of adopting generative AI at a software company, and evaluated a strategic M&amp;A opportunity in the Chinese fintech market.</p>
-          </div>
+        <div role="tabpanel" id="chal-2" aria-labelledby="chal-tab-2">
+          <p class="when">2025, Candidate</p>
+          <h3>TEEP@AsiaPlus Program</h3>
+          <p class="org">NSYSU, Taiwan</p>
+          <p>One of 40 people selected from 500 applicants (8%) for a 12-week consulting program organised by the Taiwan Ministry of Education.</p>
+        </div>
+        <div role="tabpanel" id="chal-3" aria-labelledby="chal-tab-3">
+          <p class="when">2024, First Runner-Up</p>
+          <h3>Next Trainee Challenge</h3>
+          <p class="org">Nationwide, 1,000+ participants</p>
+          <p>Finance Lead in the business case round. I built the financial projections, evaluated whether the investment was feasible and supported the strategic recommendations.</p>
+        </div>
+        <div role="tabpanel" id="chal-4" aria-labelledby="chal-tab-4">
+          <p class="when">2024, Winning team</p>
+          <h3>ACCA Finhack Virtual</h3>
+          <p class="org">Nationwide, 1,400 participants</p>
+          <p>Analysed the financial feasibility and operational risks of adopting generative AI at a software company, and evaluated a strategic M&amp;A opportunity in the Chinese fintech market.</p>
         </div>
       </div>
     </div>
-  </section>
-  </div></div>
+  </div>
+</section>
 
-  <!-- ============ CONTACT ============ -->
-  <div class="page" id="contact"><div class="page-in">
-  <section class="section" id="skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="skills-h">Tools and languages</h2>
-        <hr class="short-rule">
-      </div>
-      <dl class="facts">
-        <div><dt>Software</dt><dd>Advanced Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python</dd></div>
-        <div><dt>Languages</dt><dd>English (C1), German (B1), Vietnamese (native)</dd></div>
-      </dl>
-    </div>
-  </section>
+<!-- ============ TOOLS AND LANGUAGES ============ -->
+<section class="section" id="skills" aria-labelledby="skills-h" data-stop>
+  <div class="wrap">
+    <div class="section-head"><h2 id="skills-h">Tools and languages</h2></div>
+    <dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div><dt>Software</dt><dd>Advanced Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python</dd></div>
+      <div><dt>Languages</dt><dd>English (C1), German (B1), Vietnamese (native)</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
 
-  <section class="section" aria-labelledby="contact-h">
-    <div class="wrap" style="text-align:center">
-      <div class="section-head" style="margin-bottom:20px">
-        <h2 id="contact-h">Let’s talk</h2>
-        <hr class="short-rule">
-      </div>
-      <p class="prose">With a data-driven mindset and a genuine curiosity about business performance, I’m looking for opportunities in financial analysis, FP&amp;A or controlling, where I can turn data into insights that drive better business decisions.</p>
+<!-- ============ CONTACT ============ -->
+<section class="lacquer" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <h2 id="contact-h">Let’s talk</h2>
+    <div>
+      <p>With a data-driven mindset and a genuine curiosity about business performance, I’m looking for opportunities in financial analysis, FP&amp;A or controlling, where I can turn data into insights that drive better business decisions.</p>
       <div class="btn-row">
         <a class="btn" href="mailto:work.ptqgiao8@gmail.com">work.ptqgiao8@gmail.com</a>
         <a class="btn btn-line" href="https://www.linkedin.com/in/giaopham86/">LinkedIn</a>
       </div>
     </div>
-  </section>
-  </div></div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
-  <a href="index.html">© 2026 Giao Pham</a>
-  <button type="button" class="toggle" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span data-theme-label>Dark</span></button>
+  <div class="wrap">
+    <a href="index.html">© 2026 Giao Pham</a>
+    <span>Set in Vollkorn from Germany and Be Vietnam Pro from Vietnam.</span>
+  </div>
 </footer>
 
 </body>

@@ -5,183 +5,429 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial projects · Giao Pham</title>
 <meta name="description" content="Financial projects by Giao Pham: a Superstore budget, forecast and variance model, and an Inditex financial analysis.">
+<meta property="og:title" content="Financial projects · Giao Pham">
+<meta property="og:description" content="Financial projects by Giao Pham: a Superstore budget, forecast and variance model, and an Inditex financial analysis.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3a1115">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="preload" href="fonts/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- After changing a css or js file, raise the number after ?v= on every page, so browsers load the new file -->
-<link rel="stylesheet" href="css/tokens.css?v=5">
-<link rel="stylesheet" href="css/site.css?v=5">
-<script src="js/theme.js?v=5"></script>
-<script src="js/site.js?v=5" defer></script>
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/case.css?v=6">
+<script src="js/theme.js?v=6"></script>
+<script src="js/data/superstore.js?v=6" defer></script>
+<script src="js/data/inditex.js?v=6" defer></script>
+<script src="js/field.js?v=6" defer></script>
+<script src="js/site.js?v=6" defer></script>
+<script src="js/case.js?v=6" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Main">
-  <a class="nav-name" href="index.html">Giao Pham</a>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="projects.html" aria-current="page">Financial Projects</a>
-  <a href="research.html">Research</a>
+<nav class="nav lacquer" aria-label="Main">
+  <div>
+    <a class="nav-name" href="index.html">Giao Pham</a>
+    <span class="nav-break"></span>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html" aria-current="page">Financial Projects</a>
+    <a href="research.html">Research</a>
+    <button type="button" class="toggle" data-theme-toggle aria-label="Switch to dark colours"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.2a6.8 6.8 0 0 0 0 13.6z" fill="currentColor"/></svg></button>
+  </div>
 </nav>
 
-<main data-tabs>
-  <header class="page-head">
+<main id="main">
+<div data-tabs>
+<header class="wrap">
+  <div class="page-head">
     <h1>Financial projects</h1>
-    <hr class="short-rule">
-    <p>Choose a project</p>
-    <div class="choose" role="tablist" aria-label="Choose a project">
-      <button type="button" role="tab" id="choose-superstore" data-hash="superstore" aria-controls="project-superstore" aria-selected="true">
-        <span class="num">(01)</span>
-        <strong>Superstore</strong>
-        <span class="pick-tools">Excel · Power BI · PowerPoint</span>
-      </button>
-      <button type="button" role="tab" id="choose-inditex" data-hash="inditex" aria-controls="project-inditex" aria-selected="false">
-        <span class="num">(02)</span>
-        <strong>Inditex</strong>
-        <span class="pick-tools">Excel · Word</span>
-      </button>
-    </div>
-  </header>
+    <p>Two case studies. Read the short version, scroll through the analysis, or go straight to the files.</p>
+  </div>
+  <noscript><p>The interactive charts need JavaScript. All figures are also in the files you can download on this page.</p></noscript>
+  <div class="choose" role="tablist" aria-label="Choose a project">
+    <button type="button" role="tab" id="choose-superstore" data-hash="superstore" aria-controls="project-superstore" aria-selected="true"><strong>Superstore</strong><span>Excel, Power BI, PowerPoint</span></button>
+    <button type="button" role="tab" id="choose-inditex" data-hash="inditex" aria-controls="project-inditex" aria-selected="false"><strong>Inditex</strong><span>Excel, Word</span></button>
+  </div>
+</header>
 
-  <!-- ============ SUPERSTORE ============ -->
-  <section class="project" id="project-superstore" role="tabpanel" aria-labelledby="choose-superstore">
-    <div class="wrap chapter">
-      <p class="when">FP&amp;A · Independent project</p>
-      <h2>Superstore: budget, forecast and variance model</h2>
-      <p class="question">Is the company on track to meet its 2017 profit budget, and where is it losing profit?</p>
-
-      <h3 class="part">Tools I used</h3>
-      <div class="tools">
-        <div>
-          <h4>Excel</h4>
-          <p>Budget, variance and forecast model. Power Query refreshes the data and VBA exports the dashboard to PDF.</p>
-          <a class="btn btn-line" href="files/superstore-fpa-model.xlsm" download>Download Excel model</a>
-        </div>
-        <div>
-          <h4>Power BI</h4>
-          <p>Four-page interactive report on the same figures, built with AI assistance.</p>
-          <a class="btn btn-line" href="files/superstore-fpa-report.pbix" download>Download Power BI report</a>
-        </div>
-        <div>
-          <h4>PowerPoint</h4>
-          <p>Monthly performance review written for a CFO, with options and proposals.</p>
-          <a class="btn btn-line" href="files/superstore-presentation.pdf">Open presentation (PDF)</a>
-        </div>
+<!-- ==================================================================== SUPERSTORE -->
+<div class="project" id="project-superstore" role="tabpanel" aria-labelledby="choose-superstore">
+  <div class="wrap brief" id="ss-brief">
+    <p class="kind">FP&amp;A, independent project</p>
+    <h2>Superstore: budget, forecast and variance model</h2>
+    <p class="question">Is the company on track to meet its 2017 profit budget, and where is it losing profit?</p>
+    <dl class="kpis">
+      <div><dt>Revenue<small>January to September 2017, 9% above budget</small></dt><dd>$453.2k</dd></div>
+      <div><dt>Profit<small>14% above budget</small></dt><dd>$66.0k</dd></div>
+      <div><dt>Profit margin<small>0.7 points above budget</small></dt><dd>14.6%</dd></div>
+      <div><dt>Full-year profit forecast<small>budget: $93.6k</small></dt><dd>$107.1k</dd></div>
+    </dl>
+    <div class="short">
+      <div>
+        <h3>Finding</h3>
+        <p class="finding">Profit was 14% above budget after nine months. But sales discounted above 20% lost $23.4k on 13% of revenue, while total profit was $66.0k. I recommended requiring approval for discounts above 20%.</p>
       </div>
-
-      <div class="case">
+      <div>
         <h3>What I did</h3>
-        <ul>
+        <ul class="plain-list">
           <li>Budgeted revenue and profit for three product categories, compared nine months of actuals with the budget, and forecast the last three months.</li>
           <li>Split the profit variance into sales and margin effects, and compared base, upside and downside scenarios.</li>
           <li>Automated the monthly update and added 50+ checks.</li>
           <li>Compared three options for approving discounts and presented a proposal.</li>
         </ul>
-        <h3>Finding</h3>
-        <p>Profit was 14% above budget after nine months. But sales discounted above 20% lost $23.4k on 13% of revenue, while total profit was $66.0k. I recommended requiring approval for discounts above 20%.</p>
       </div>
-      <h3 class="part">Explore the results</h3>
-      <div class="explorer" data-explorer id="superstore-chart">
-        <div class="filters" role="group" aria-label="Choose a view">
-          <button type="button" class="filter" data-key="discount" aria-pressed="true">Discounts</button>
-          <button type="button" class="filter" data-key="category" aria-pressed="false">Categories</button>
-          <button type="button" class="filter" data-key="outlook" aria-pressed="false">Full-year outlook</button>
-        </div>
-        <table class="bars wide-label">
-          <caption>Profit by discount level, January to September 2017</caption>
-          <tbody style="--rows:6">
-            <tr><th scope="row">No discount</th><td><span class="bar" style="--s:0.237;--w:0.763"></span><span class="val">$66.4k</span></td></tr>
-            <tr><th scope="row">Up to 10%</th><td><span class="bar" style="--s:0.237;--w:0.030"></span><span class="val">$2.6k</span></td></tr>
-            <tr><th scope="row">10 – 20%</th><td><span class="bar" style="--s:0.237;--w:0.233"></span><span class="val">$20.3k</span></td></tr>
-            <tr class="lead"><th scope="row">20 – 30%</th><td><span class="bar" style="--s:0.205;--w:0.032"></span><span class="val">−$2.8k</span></td></tr>
-            <tr class="lead"><th scope="row">Over 30%</th><td><span class="bar" style="--s:0.000;--w:0.237"></span><span class="val">−$20.6k</span></td></tr>
-          </tbody>
-        </table>
-        <p class="note" aria-live="polite">Sales discounted above 20% lost $23.4k. This is a link in the data, not proof that discounts caused the losses.</p>
-        <script type="application/json">{"discount": {"caption": "Profit by discount level, January to September 2017", "rows": [["No discount", 66.4, "$66.4k", 0], ["Up to 10%", 2.6, "$2.6k", 0], ["10 – 20%", 20.3, "$20.3k", 0], ["20 – 30%", -2.8, "−$2.8k", 1], ["Over 30%", -20.6, "−$20.6k", 1]], "note": "Sales discounted above 20% lost $23.4k. This is a link in the data, not proof that discounts caused the losses."}, "category": {"caption": "Profit by category against budget, January to September 2017", "rows": [["Furniture", 4.0, "$4.0k", 1], ["Furniture budget", 4.6, "$4.6k", 0], ["Office Supplies", 30.3, "$30.3k", 1], ["Office Supplies budget", 23.5, "$23.5k", 0], ["Technology", 31.7, "$31.7k", 1], ["Technology budget", 29.7, "$29.7k", 0]], "note": "Office Supplies brought most of the gain. Furniture was the only category below budget."}, "outlook": {"caption": "Full-year profit: budget and three scenarios", "rows": [["Budget", 93.6, "$93.6k", 0], ["Downside", 97.8, "$97.8k", 1], ["Base case", 107.1, "$107.1k", 1], ["Upside", 112.2, "$112.2k", 1]], "note": "Profit stays above budget even in the downside scenario, which assumes 10% less revenue and a margin 2 points lower in the last three months."}}</script>
-      </div>
-      <p class="note source">Public Sample Superstore sales data. The budget is a simulated plan.</p>
     </div>
-    <a class="next" href="#inditex"><span>Next project</span> Inditex →</a>
+    <div class="files">
+          <div class="file"><h3>Excel</h3><p>Budget, variance and forecast model. Power Query refreshes the data and VBA exports the dashboard to PDF.</p><a class="btn" href="files/superstore-fpa-model.xlsm" download>Download Excel model</a><small>XLSM, 2.5 MB</small></div>
+          <div class="file"><h3>Power BI</h3><p>Four-page interactive report on the same figures, built with AI assistance.</p><a class="btn" href="files/superstore-fpa-report.pbix" download>Download Power BI report</a><small>PBIX, 0.7 MB</small></div>
+          <div class="file"><h3>PowerPoint</h3><p>Monthly performance review written for a CFO, with options and proposals.</p><a class="btn" href="files/superstore-presentation.pdf">Open presentation (PDF)</a><small>PDF, 15 pages, 0.6 MB</small></div>
+        </div>
+  </div>
+
+  <nav class="case-nav" aria-label="Chapters of the Superstore case" data-spy><div>
+    <a href="#ss-brief">Short version</a><a href="#ss-track">On track?</a><a href="#ss-bridge">What moved</a><a href="#ss-leak">The leak</a><a href="#ss-where">Where</a><a href="#ss-decide">Options</a><a href="#ss-outlook">Outlook</a><a href="#ss-ai">AI and checks</a><a class="to-files" href="#ss-files">Files</a>
+  </div></nav>
+
+  <section class="wrap chapter" id="ss-track" style="padding-top:var(--gap)">
+    <div class="head">
+      <h3>Is the year on track?</h3>
+      <p>Yes. After nine months profit stands at $66.0k, against a budget of $57.8k. But it did not arrive evenly.</p>
+    </div>
+    <figure class="fig polish" id="fig-track">
+      <figcaption>Actual against budget, by month</figcaption>
+      <div class="controls">
+        <div class="chips" role="group" aria-label="Choose a measure" data-choose="metric"><button type="button" class="chip" data-key="profit" aria-pressed="true">Profit</button><button type="button" class="chip" data-key="revenue" aria-pressed="false">Revenue</button><button type="button" class="chip" data-key="margin" aria-pressed="false">Margin</button></div>
+        <div class="chips" role="group" aria-label="Choose a category" data-choose="cat"><button type="button" class="chip" data-key="All" aria-pressed="true">Whole company</button><button type="button" class="chip" data-key="Furniture" aria-pressed="false">Furniture</button><button type="button" class="chip" data-key="Office Supplies" aria-pressed="false">Office Supplies</button><button type="button" class="chip" data-key="Technology" aria-pressed="false">Technology</button></div>
+      </div>
+      <p class="key"><span>Actual</span><span class="tick" style="--c:var(--plan)">Budget</span></p>
+      <div class="months" role="group" aria-label="Months"></div>
+      <p class="readout" aria-live="polite"></p>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>Two single orders shaped two whole months. A copier order earned $6.7k in March, about a fifth of Technology’s profit so far. In April, a printer sold at 70% discount lost $3.4k.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>A good total can hide how concentrated it is. Without that one copier order, Technology’s margin would be 16.3% instead of 19.0%. I would not plan the rest of the year on another one.</p></div>
+    </div>
   </section>
 
-  <!-- ============ INDITEX ============ -->
-  <section class="project" id="project-inditex" role="tabpanel" aria-labelledby="choose-inditex">
-    <div class="wrap chapter">
-      <p class="when">Financial analysis · Individual coursework</p>
-      <h2>Inditex: profitability, cash and peers</h2>
-      <p class="question">Is Inditex, the owner of Zara, more profitable than H&amp;M Group and Fast Retailing, and does the profit turn into cash?</p>
+  <section class="wrap chapter" id="ss-bridge" style="padding-bottom:var(--gap)">
+    <div class="head">
+      <h3>What moved profit?</h3>
+      <p>I split the difference between budget and actual into two effects for each category: selling more or less than planned, and earning more or less on each sale.</p>
+    </div>
+    <figure class="fig polish" id="fig-bridge">
+      <figcaption>From budget profit to actual profit</figcaption>
+      <div class="controls"><div class="chips" role="group" aria-label="Choose a period" data-choose><button type="button" class="chip" data-key="ytd" aria-pressed="true">January to September</button><button type="button" class="chip" data-key="sep" aria-pressed="false">September only</button></div></div>
+      <div class="bridge" role="group" aria-label="Steps from budget to actual"></div>
+      <p class="small" data-axis style="margin-top:12px"></p>
+      <p class="readout" aria-live="polite"></p>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>Volume did almost all the work. Extra sales added $8.2k, while margins took back $0.1k. Office Supplies sales alone added $8.0k. In September the picture changed: sales added $1.4k, but weaker margins took back $1.1k.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>The lead depends on Office Supplies. If it returns to its usual seasonal pattern, the forecast loses $3.3k of profit, so purchasing should plan on the lower number until October confirms the trend.</p></div>
+    </div>
+  </section>
 
-      <h3 class="part">Tools I used</h3>
-      <div class="tools">
-        <div>
-          <h4>Excel</h4>
-          <p>Linked workbook with the tables and charts behind the analysis.</p>
-          <a class="btn btn-line" href="files/inditex-tables-and-charts.xlsx" download>Download Excel workbook</a>
-        </div>
-        <div>
-          <h4>Word</h4>
-          <p>Written report with the full analysis and conclusions.</p>
-          <a class="btn btn-line" href="files/inditex-case-study.pdf">Open report (PDF)</a>
-        </div>
+  <section class="lacquer leak" id="ss-leak">
+    <div class="wrap">
+      <div class="leak-top">
+        <h3>Where does profit leak?</h3>
+        <p>Each piece is one order line, sorted by discount. Pieces above the line made money, pieces below it lost money. Drag to decide which discounts need approval.</p>
       </div>
+      <div class="leak-field">
+        <canvas role="img" aria-label="2,093 order lines by discount level and profit. Up to 20 percent most make a profit, above 20 percent almost all make a loss."></canvas>
+        <div class="leak-line" aria-hidden="true"><b></b></div>
+      </div>
+      <div class="leak-control">
+        <div>
+          <label class="range-label" for="leak-range"><span>Needs approval</span><output for="leak-range"></output></label>
+          <input type="range" id="leak-range" min="0" max="11" step="1" value="3">
+          <p class="leak-verdict" aria-live="polite"></p>
+          <button type="button" class="chip" data-answer style="margin-top:12px">Show my answer</button>
+        </div>
+        <dl class="leak-stats">
+          <div><dt>approvals a month</dt><dd></dd></div>
+          <div><dt>of revenue affected</dt><dd></dd></div>
+          <div><dt>result on these sales</dt><dd></dd></div>
+        </dl>
+      </div>
+      <div class="notes">
+        <div><h4>What I read from it</h4><p>The break is sharp. At exactly 20% discount, 765 order lines earned $19.7k. At 30%, 39 of 40 lines lost money. Customers did not buy more per line either: about 3.8 units with a deep discount, 3.7 without.</p></div>
+        <div class="so"><h4>What it means for the business</h4><p>An approval rule at 20% targets the loss without touching the discounts that work. This is a link in the data, not proof that discounts caused the losses.</p></div>
+      </div>
+      <div class="leak-table fig" style="margin-top:28px;padding-block:14px"></div>
+    </div>
+  </section>
 
-      <div class="case">
+  <section class="wrap wide" id="ss-where" style="padding-top:var(--gap)">
+    <div class="head">
+      <h3>Is it the product, the place or the discount?</h3>
+      <p>A loss on deep discounts could simply mean bad products or weak regions. So I compared like with like.</p>
+    </div>
+    <div class="duo">
+      <figure class="fig polish" id="fig-same">
+        <figcaption>The same product groups, up to 20% discount and above it<small>Profit margin, January to September 2017</small></figcaption>
+        <p class="key" style="margin-top:14px"><span class="round">Up to 20% discount</span><span style="--c:var(--loss)">Above 20%</span></p>
+        <div class="pairs"></div>
+      </figure>
+      <figure class="fig polish" id="fig-states">
+        <figcaption>Profit by state<small>Choose a state to read it</small></figcaption>
+        <p class="key" style="margin-top:14px"><span>Profit, stronger is more</span><span style="--c:var(--loss)">Loss</span><span style="--c:linear-gradient(var(--panel) 0 0) 50%/6px 6px no-repeat, var(--plan)">Sold above 20% discount</span></p>
+        <div class="tiles" role="group" aria-label="States. Use the arrow keys to move."></div>
+        <p class="readout" aria-live="polite"></p>
+      </figure>
+    </div>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>All seven groups earn money up to 20% discount and lose it above. And it is not everywhere: 34 of 47 states never sold above 20% discount, and together they earned $70.0k. The other 13 lost $4.0k in total. All eight loss-making states are among them.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>In this data, a product group always carries the same discount within a state. In Texas, for example, every binder was sold at 80% off. That looks more like a price list than like single negotiations, so I would first ask who sets these prices.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="ss-decide">
+    <div class="head">
+      <h3>What would I propose?</h3>
+      <p>I compared three ways to handle discounts above 20%, starting on 1 November, and proposed approval in all categories.</p>
+    </div>
+    <figure class="fig polish" id="fig-options">
+      <figcaption>Estimated effect on profit, November and December<small>Solid: all these sales are lost. Striped: half the units still sell at 20% discount.</small></figcaption>
+      <div class="options" role="group" aria-label="Options" style="margin-top:18px">
+        <button type="button" class="option" data-key="all" aria-pressed="true"><strong>Approval in all categories, my proposal</strong><span class="small">About 31 approvals a month</span><span class="row"><span class="track"><i class="half" style="width:98.7%"></i><i style="width:78.7%"></i></span><b>+$11.8k to +$14.8k</b></span></button>
+        <button type="button" class="option" data-key="furniture" aria-pressed="false"><strong>Approval in Furniture only</strong><span class="small">About 11 approvals a month</span><span class="row"><span class="track"><i class="half" style="width:36%"></i><i style="width:34.7%"></i></span><b>+$5.2k to +$5.4k</b></span></button>
+        <button type="button" class="option" data-key="none" aria-pressed="false"><strong>No change</strong><span class="small">No approvals</span><span class="row"><span class="track"></span><b>The $11.8k loss continues</b></span></button>
+      </div>
+      <p class="readout" aria-live="polite"></p>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>The proposal helps even in the worst case. If every one of these sales disappeared, profit would still rise, because together they lose money.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>Approval is not a ban. Managers can still accept a loss to clear stock or keep a key account, so the real gain may be lower than the estimate.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="ss-outlook">
+    <div class="head">
+      <h3>How safe is the full year?</h3>
+      <p>My forecast ends the year at $107.1k, above the budget of $93.6k. Move the sliders to see what would have to go wrong from October to December.</p>
+    </div>
+    <figure class="fig polish" id="fig-stress">
+      <figcaption>Full-year profit if the last three months change</figcaption>
+      <p class="stress-num" aria-live="polite"></p>
+      <p class="stress-word" aria-live="polite"></p>
+      <div class="scale" aria-hidden="true"><span class="axis"></span><span class="run"></span><span class="mark"><b>Budget $93.6k</b></span></div>
+      <label class="range-label" for="stress-r"><span>Revenue, October to December</span><output for="stress-r"></output></label>
+      <input type="range" id="stress-r" min="-40" max="10" step="1" value="0">
+      <label class="range-label" for="stress-m"><span>Profit margin, October to December</span><output for="stress-m"></output></label>
+      <input type="range" id="stress-m" min="-6" max="2" step="0.5" value="0">
+      <p class="small" style="margin-block:12px 8px">The three scenarios from my model:</p>
+      <div class="chips" role="group" aria-label="Scenarios"><button type="button" class="chip" data-key="Downside" aria-pressed="false">Downside</button><button type="button" class="chip" data-key="Base Case" aria-pressed="true">Base case</button><button type="button" class="chip" data-key="Upside" aria-pressed="false">Upside</button></div>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>The year only misses its budget if revenue falls 33% short of the forecast, or if the margin drops by 4.7 points. Even my downside scenario ends $4.2k above budget.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>There is room to act now. Tightening discounts in the busiest months would not put this year’s profit target at risk.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="ss-ai">
+    <div class="head">
+      <h3>Where did AI help, and who checks it?</h3>
+      <p>AI helped me draft the code that refreshes and exports the report, the dashboard commentary and the Power BI report. I imported, compiled and tested the code myself.</p>
+    </div>
+    <figure class="fig polish" id="fig-gate">
+      <figcaption>Try to export the monthly report<small>A small copy of the rules in the real macro. No file is created here.</small></figcaption>
+      <div class="gate">
+        <label><input type="checkbox" role="switch" id="gate-checks" checked><span>All model checks pass</span></label>
+        <label><input type="checkbox" role="switch" id="gate-review"><span>An analyst has reviewed the commentary</span></label>
+      </div>
+      <button type="button" class="btn" style="margin-top:14px">Export to PDF</button>
+      <div class="gate-out" aria-live="polite"></div>
+    </figure>
+    <div class="notes">
+      <div><h4>How it works</h4><p>The macros never change a number. Every calculation stays in a visible Excel formula, and 50+ checks compare the results with the source data each time.</p></div>
+      <div class="so"><h4>Why it matters</h4><p>A fast draft is only useful if nobody can send it by accident. If a check fails, the macro stops. If nobody has reviewed the text, it only offers a draft.</p></div>
+    </div>
+  </section>
+
+  <section class="more" id="ss-files">
+    <div class="wrap">
+      <h3>What the full files answer</h3>
+      <p>This page shows the main line of the analysis. The method, the tests and the smaller findings are in the files.</p>
+      <ul class="asks">
+        <li>Which two order lines cost $2.2k in September alone? <small>Presentation, page 6</small></li>
+        <li>Why is Furniture below budget if it earns more than last year? <small>Presentation, page 14</small></li>
+        <li>How close did the same forecast method come in 2015 and 2016? <small>Excel model, Forecast</small></li>
+        <li>What if Furniture customers stay, but buy less at a 20% cap? <small>Excel model, Scenarios_Sensitivity</small></li>
+      </ul>
+      <div class="files">
+          <div class="file"><h4>Excel</h4><p>Budget, variance and forecast model. Power Query refreshes the data and VBA exports the dashboard to PDF.</p><a class="btn" href="files/superstore-fpa-model.xlsm" download>Download Excel model</a><small>XLSM, 2.5 MB</small></div>
+          <div class="file"><h4>Power BI</h4><p>Four-page interactive report on the same figures, built with AI assistance.</p><a class="btn" href="files/superstore-fpa-report.pbix" download>Download Power BI report</a><small>PBIX, 0.7 MB</small></div>
+          <div class="file"><h4>PowerPoint</h4><p>Monthly performance review written for a CFO, with options and proposals.</p><a class="btn" href="files/superstore-presentation.pdf">Open presentation (PDF)</a><small>PDF, 15 pages, 0.6 MB</small></div>
+        </div>
+      <p class="source">Public Sample Superstore sales data. The budget is a simulated plan. The state, price-list and exact discount-level views are extra cuts of the same order lines (Raw_Data sheet), made for this page.</p>
+    </div>
+  </section>
+  <a class="next lacquer" href="#inditex"><div class="wrap"><span>Next project</span><strong>Inditex</strong></div></a>
+</div>
+
+<!-- ==================================================================== INDITEX -->
+<div class="project" id="project-inditex" role="tabpanel" aria-labelledby="choose-inditex">
+  <div class="wrap brief" id="ix-brief">
+    <p class="kind">Financial analysis, individual coursework</p>
+    <h2>Inditex: profitability, cash and peers</h2>
+    <p class="question">Is Inditex, the owner of Zara, more profitable than H&amp;M Group and Fast Retailing, and does the profit turn into cash?</p>
+    <dl class="kpis">
+      <div><dt>Operating margin<small>FY2025, up from 18.9% in FY2023</small></dt><dd>20.1%</dd></div>
+      <div><dt>Dividend cover<small>free cash flow, down from 1.35x</small></dt><dd>0.90x</dd></div>
+      <div><dt>Revenue growth<small>FY2025, down from 10.4% in FY2023</small></dt><dd>3.2%</dd></div>
+      <div><dt>Net cash<small>€11.4bn in FY2023</small></dt><dd>€11.0bn</dd></div>
+    </dl>
+    <div class="short">
+      <div>
+        <h3>Finding</h3>
+        <p class="finding">Inditex had the highest operating margin of the three, but its free cash flow no longer covered its dividend. Cover fell from 1.35 times in FY2023 to 0.90 times in FY2025.</p>
+      </div>
+      <div>
         <h3>What I did</h3>
-        <ul>
+        <ul class="plain-list">
           <li>Analysed Inditex’s financial statements for FY2023 – FY2025: growth, cost structure, working capital, cash flow and financing.</li>
           <li>Compared growth, margins, inventory turnover and liquidity with H&amp;M Group and Fast Retailing.</li>
           <li>Built the tables and charts, and wrote the report.</li>
         </ul>
-        <h3>Finding</h3>
-        <p>Inditex had the highest operating margin of the three, but its free cash flow no longer covered its dividend. Cover fell from 1.35 times in FY2023 to 0.90 times in FY2025.</p>
       </div>
-      <table class="bars wide-label">
-        <caption>Inditex free cash flow and dividends paid, € million</caption>
-        <tbody>
-          <tr class="lead group"><th scope="row">FY2023 free cash flow</th><td><span class="bar" style="--w:0.967"></span>5,062</td></tr>
-          <tr><th scope="row">FY2023 dividends</th><td><span class="bar" style="--w:0.715"></span>3,744</td></tr>
-          <tr class="lead group"><th scope="row">FY2024 free cash flow</th><td><span class="bar" style="--w:0.920"></span>4,814</td></tr>
-          <tr><th scope="row">FY2024 dividends</th><td><span class="bar" style="--w:0.916"></span>4,797</td></tr>
-          <tr class="lead group"><th scope="row">FY2025 free cash flow</th><td><span class="bar" style="--w:0.895"></span>4,686</td></tr>
-          <tr><th scope="row">FY2025 dividends</th><td><span class="bar" style="--w:1.000"></span>5,235</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Source: Inditex annual accounts. FY2025 ended on 31 January 2026.</p>
-      <h3 class="part">Compare the three companies</h3>
-      <div class="explorer" data-explorer id="inditex-chart">
-        <div class="filters" role="group" aria-label="Choose a measure">
-          <button type="button" class="filter" data-key="margin" aria-pressed="true">Operating margin</button>
-          <button type="button" class="filter" data-key="growth" aria-pressed="false">Revenue growth</button>
-          <button type="button" class="filter" data-key="turnover" aria-pressed="false">Inventory turnover</button>
-          <button type="button" class="filter" data-key="liquidity" aria-pressed="false">Current ratio</button>
-        </div>
-        <div class="filters" role="group" aria-label="Choose a year">
-          <button type="button" class="filter" data-key="FY2023" aria-pressed="false">FY2023</button>
-          <button type="button" class="filter" data-key="FY2024" aria-pressed="false">FY2024</button>
-          <button type="button" class="filter" data-key="FY2025" aria-pressed="true">FY2025</button>
-        </div>
-        <table class="bars wide-label">
-          <caption>Operating margin, FY2025</caption>
-          <tbody style="--rows:3">
-            <tr class="lead"><th scope="row">Inditex</th><td><span class="bar" style="--s:0.000;--w:1.000"></span><span class="val">20.1%</span></td></tr>
-            <tr><th scope="row">H&amp;M Group</th><td><span class="bar" style="--s:0.000;--w:0.403"></span><span class="val">8.1%</span></td></tr>
-            <tr><th scope="row">Fast Retailing</th><td><span class="bar" style="--s:0.000;--w:0.826"></span><span class="val">16.6%</span></td></tr>
-          </tbody>
-        </table>
-        <p class="note" aria-live="polite">Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.</p>
-        <script type="application/json">{"margin|FY2023": {"caption": "Operating margin, FY2023", "min": 0, "max": 20.1, "note": "Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.", "rows": [["Inditex", 18.9, "18.9%", 1], ["H&amp;M Group", 6.2, "6.2%", 0], ["Fast Retailing", 13.8, "13.8%", 0]]}, "margin|FY2024": {"caption": "Operating margin, FY2024", "min": 0, "max": 20.1, "note": "Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.", "rows": [["Inditex", 19.6, "19.6%", 1], ["H&amp;M Group", 7.4, "7.4%", 0], ["Fast Retailing", 16.1, "16.1%", 0]]}, "margin|FY2025": {"caption": "Operating margin, FY2025", "min": 0, "max": 20.1, "note": "Inditex leads every year, but Fast Retailing cut the gap from 5.2 to 3.5 points.", "rows": [["Inditex", 20.1, "20.1%", 1], ["H&amp;M Group", 8.1, "8.1%", 0], ["Fast Retailing", 16.6, "16.6%", 0]]}, "growth|FY2023": {"caption": "Revenue growth, FY2023", "min": -2.6, "max": 20.2, "note": "Growth is Inditex’s weaker area. It outgrew H&amp;M every year but trailed Fast Retailing. Each company reports in its own currency.", "rows": [["Inditex", 10.4, "10.4%", 1], ["H&amp;M Group", 5.6, "5.6%", 0], ["Fast Retailing", 20.2, "20.2%", 0]]}, "growth|FY2024": {"caption": "Revenue growth, FY2024", "min": -2.6, "max": 20.2, "note": "Growth is Inditex’s weaker area. It outgrew H&amp;M every year but trailed Fast Retailing. Each company reports in its own currency.", "rows": [["Inditex", 7.5, "7.5%", 1], ["H&amp;M Group", -0.7, "−0.7%", 0], ["Fast Retailing", 12.2, "12.2%", 0]]}, "growth|FY2025": {"caption": "Revenue growth, FY2025", "min": -2.6, "max": 20.2, "note": "Growth is Inditex’s weaker area. It outgrew H&amp;M every year but trailed Fast Retailing. Each company reports in its own currency.", "rows": [["Inditex", 3.2, "3.2%", 1], ["H&amp;M Group", -2.6, "−2.6%", 0], ["Fast Retailing", 9.6, "9.6%", 0]]}, "turnover|FY2023": {"caption": "Inventory turnover, FY2023", "min": 0, "max": 5.18, "note": "In FY2025, Inditex turned over its inventory about 1.6 times as fast as Fast Retailing and 1.8 times as fast as H&amp;M. Accounting for inventory costs differs between companies.", "rows": [["Inditex", 4.93, "4.93x", 1], ["H&amp;M Group", 2.88, "2.88x", 0], ["Fast Retailing", 2.84, "2.84x", 0]]}, "turnover|FY2024": {"caption": "Inventory turnover, FY2024", "min": 0, "max": 5.18, "note": "In FY2025, Inditex turned over its inventory about 1.6 times as fast as Fast Retailing and 1.8 times as fast as H&amp;M. Accounting for inventory costs differs between companies.", "rows": [["Inditex", 5.18, "5.18x", 1], ["H&amp;M Group", 2.81, "2.81x", 0], ["Fast Retailing", 3.1, "3.10x", 0]]}, "turnover|FY2025": {"caption": "Inventory turnover, FY2025", "min": 0, "max": 5.18, "note": "In FY2025, Inditex turned over its inventory about 1.6 times as fast as Fast Retailing and 1.8 times as fast as H&amp;M. Accounting for inventory costs differs between companies.", "rows": [["Inditex", 5.07, "5.07x", 1], ["H&amp;M Group", 2.81, "2.81x", 0], ["Fast Retailing", 3.19, "3.19x", 0]]}, "liquidity|FY2023": {"caption": "Current ratio, FY2023", "min": 0, "max": 2.98, "note": "Inditex’s ratio fell as it moved cash into stores and logistics. Fast Retailing keeps the largest buffer.", "rows": [["Inditex", 1.79, "1.79x", 1], ["H&amp;M Group", 1.19, "1.19x", 0], ["Fast Retailing", 2.98, "2.98x", 0]]}, "liquidity|FY2024": {"caption": "Current ratio, FY2024", "min": 0, "max": 2.98, "note": "Inditex’s ratio fell as it moved cash into stores and logistics. Fast Retailing keeps the largest buffer.", "rows": [["Inditex", 1.61, "1.61x", 1], ["H&amp;M Group", 1.14, "1.14x", 0], ["Fast Retailing", 2.77, "2.77x", 0]]}, "liquidity|FY2025": {"caption": "Current ratio, FY2025", "min": 0, "max": 2.98, "note": "Inditex’s ratio fell as it moved cash into stores and logistics. Fast Retailing keeps the largest buffer.", "rows": [["Inditex", 1.54, "1.54x", 1], ["H&amp;M Group", 1.18, "1.18x", 0], ["Fast Retailing", 2.77, "2.77x", 0]]}}</script>
-      </div>
-      <p class="note source">Financial years end in different months: Inditex in January, H&amp;M in November, Fast Retailing in August.</p>
     </div>
-    <a class="next" href="#superstore"><span>Next project</span> Superstore →</a>
+    <div class="files">
+          <div class="file"><h3>Excel</h3><p>Linked workbook with the tables and charts behind the analysis.</p><a class="btn" href="files/inditex-tables-and-charts.xlsx" download>Download Excel workbook</a><small>XLSX, 0.2 MB</small></div>
+          <div class="file"><h3>Word</h3><p>Written report with the full analysis and conclusions.</p><a class="btn" href="files/inditex-case-study.pdf">Open report (PDF)</a><small>PDF, 12 pages, 1.3 MB</small></div>
+        </div>
+  </div>
+
+  <nav class="case-nav" aria-label="Chapters of the Inditex case" data-spy><div>
+    <a href="#ix-brief">Short version</a><a href="#ix-gap">Profit and cash</a><a href="#ix-cash">Follow the cash</a><a href="#ix-why">What changed</a><a href="#ix-hundred">€100 of sales</a><a href="#ix-peers">Peers</a><a href="#ix-watch">What to watch</a><a class="to-files" href="#ix-files">Files</a>
+  </div></nav>
+
+  <section class="wrap chapter" id="ix-gap" style="padding-block:var(--gap)">
+    <div class="head">
+      <h3>Does more profit mean more cash?</h3>
+      <p>Not here. In two years, operating profit grew 17%. Free cash flow fell 7%, and the dividend grew 40%.</p>
+    </div>
+    <figure class="fig polish" id="fig-gap">
+      <figcaption>Change since FY2023<small>FY2023 = 100. Choose a line to read it.</small></figcaption>
+      <div class="controls"><div class="chips" role="group" aria-label="Choose a line"><button type="button" class="chip" data-key="Dividends paid" aria-pressed="false">Dividends</button><button type="button" class="chip" data-key="EBIT" aria-pressed="false">Operating profit</button><button type="button" class="chip" data-key="Net sales" aria-pressed="false">Net sales</button><button type="button" class="chip" data-key="OCF" aria-pressed="false">Operating cash flow</button><button type="button" class="chip" data-key="Free cash flow" aria-pressed="true">Free cash flow</button></div></div>
+      <div class="lines roomy"></div>
+      <p class="readout" aria-live="polite"></p>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>Profit and cash separated in working capital. In FY2025, funds from operations rose by €548m, but the outflow into working capital grew by €605m. The extra profit was gone before it reached operating cash flow.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>A rising margin does not pay a dividend on its own. If investment stays high and the dividend keeps growing, Inditex slowly gives up financial flexibility.</p></div>
+    </div>
   </section>
+
+  <section class="scene lacquer cash" id="ix-cash" style="--steps:5">
+    <div class="stage">
+      <canvas role="img" aria-label="Cash flow in FY2025 drawn as threads: 10.0 billion euros from operations, minus working capital, investment, leases and other items, leaves 4.7 billion. The dividend is 5.2 billion, so 549 million comes from existing cash."></canvas>
+      <div class="cash-labels" aria-hidden="true"></div>
+      <div class="beat" data-from="0" data-to=".15"><h3>Where did the cash go?</h3><p>In FY2025, Inditex’s operations brought in €10.0bn. Each thread is €50 million. Scroll to follow them.</p></div>
+      <div class="beat" data-from=".18" data-to=".38"><h3>€0.8bn went into working capital.</h3><p>The year before, it was €0.2bn. The main reason: current payables turned from a source of cash into a use of it.</p></div>
+      <div class="beat" data-from=".41" data-to=".61"><h3>€2.7bn went into stores and logistics.</h3><p>Another €1.8bn paid for leases and other items. That investment supports fast replenishment, the core of Inditex’s model.</p></div>
+      <div class="beat" data-from=".64" data-to=".8"><h3>€4.7bn was left as free cash flow.</h3><p>Less than half of the cash that came in. Now the dividend is due.</p></div>
+      <div class="beat" data-from=".83" data-to="1"><h3 data-year-head>The dividend was €5.2bn.</h3><p data-year-text>In FY2025, free cash flow covered the dividend only 0.90 times. €549m came out of existing cash.</p></div>
+      <div class="cash-foot"><span class="small">Each thread is €50m. Sizes are rounded to whole threads.</span><div class="chips" role="group" aria-label="Choose a year"><button type="button" class="chip" data-key="0" aria-pressed="false">FY2023</button><button type="button" class="chip" data-key="1" aria-pressed="false">FY2024</button><button type="button" class="chip" data-key="2" aria-pressed="true">FY2025</button></div></div>
+    </div>
+  </section>
+
+  <section class="wrap wide" id="ix-why" style="padding-block:var(--gap)">
+    <div class="head">
+      <h3>So what really changed?</h3>
+      <p>In FY2023, €1.3bn was left after the dividend. In FY2025, €0.5bn was missing. That is a swing of €1.9bn in two years.</p>
+    </div>
+    <figure class="fig polish" style="margin-block:34px">
+      <figcaption>The €1.9bn swing, split into its two causes</figcaption>
+      <div style="display:flex;gap:3px;margin-top:20px;font-weight:600;line-height:1.35">
+        <div style="flex:1491 1 0"><div style="height:64px;background:var(--plan)"></div><p style="margin-top:8px">Bigger dividend: €1,491m</p></div>
+        <div style="flex:376 1 0"><div style="height:64px;background:var(--loss)"></div><p style="margin-top:8px">Weaker free cash flow: €376m</p></div>
+      </div>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>Four fifths of the change comes from the larger dividend and one fifth from weaker cash flow. The pressure is mostly the result of a decision, not of a business that stopped earning cash.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>This is a trend to watch, not an emergency. With a gap like the one in FY2025, net cash of €11.0bn would last about 20 years. But the same cash also funds investment, and Inditex has €5.9bn of lease liabilities.</p></div>
+    </div>
+    <div class="cash-table fig" style="margin-top:28px;padding-block:14px"></div>
+  </section>
+
+  <section class="wrap chapter" id="ix-hundred">
+    <div class="head">
+      <h3>What happens to €100 of sales?</h3>
+      <p>Inditex kept about €20 of every €100 as operating profit in FY2025, €1.10 more than two years earlier.</p>
+    </div>
+    <figure class="fig polish" id="fig-hundred">
+      <figcaption>One thread is €1 of sales</figcaption>
+      <div class="controls"><div class="chips" role="group" aria-label="Choose a year"><button type="button" class="chip" data-key="0" aria-pressed="false">FY2023</button><button type="button" class="chip" data-key="1" aria-pressed="false">FY2024</button><button type="button" class="chip" data-key="2" aria-pressed="true">FY2025</button></div></div>
+      <div class="hundred-box"><div class="hundred" aria-hidden="true"></div></div>
+      <div class="hundred-key"></div>
+      <p class="small" style="margin-top:8px">Small numbers: change since FY2023</p>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>No single cost explains the gain. About €0.50 came from a lower cost of sales, €0.40 from operating expenses and €0.20 from depreciation and other items.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>At this size, small moves count. One more euro kept from every €100 is about €400m of operating profit a year.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="ix-peers">
+    <div class="head">
+      <h3>Is Inditex better than its peers?</h3>
+      <p>At turning sales into profit, yes. At growing, no. In FY2025 it ranked first on four of six measures, and H&amp;M ranked third on all six.</p>
+    </div>
+    <figure class="fig polish" id="fig-peers">
+      <figcaption>Choose a measure<small>Each box shows the order of the three companies in FY2025, highest value first.</small></figcaption>
+      <div class="ranks" role="group" aria-label="Measures"></div>
+      <p style="font-weight:600;margin-top:18px" data-measure></p>
+      <div class="lines"></div>
+      <p class="readout" aria-live="polite"></p>
+    </figure>
+    <div class="notes">
+      <div><h4>What I read from it</h4><p>The gap to H&amp;M opens after the gross margin: 4.9 points at gross level, 12.0 points at operating level. Inditex turns 34% of its gross profit into operating profit. Fast Retailing turns 31%, H&amp;M only 15%.</p></div>
+      <div class="so"><h4>What it means for the business</h4><p>The competitor to watch is Fast Retailing. Its operating profit grew 48% in two years, against 17% at Inditex. The weak yen probably flatters that number, but the margin gap also narrowed, from 5.2 to 3.5 points.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap wide" id="ix-watch">
+    <div class="head">
+      <h3>What would I watch next?</h3>
+      <p>Inditex is the most profitable of the three and holds a strong financial position. Three numbers will show if it stays that way.</p>
+    </div>
+    <div class="watch">
+      <div><h4>Payables</h4><p>They took €663m of cash in FY2025, after bringing in €392m the year before. Was that a one-off, or a new pattern?</p></div>
+      <div><h4>Investment</h4><p>Capital expenditure rose from €1.9bn to €2.7bn a year. More fixed assets only pay off if stores and logistics centres are well used.</p></div>
+      <div><h4>The lead over Fast Retailing</h4><p>It narrowed in FY2024 and stayed stable in FY2025. Growth is the weaker side: Inditex now converts sales into profit better than it adds new sales.</p></div>
+    </div>
+  </section>
+
+  <section class="more" id="ix-files">
+    <div class="wrap">
+      <h3>What the full report answers</h3>
+      <p>This page shows the main line of the analysis. The statements, the reasoning and all sources are in the report.</p>
+      <ul class="asks">
+        <li>How do design, sourcing and logistics turn into margin? <small>Report, section 1.1</small></li>
+        <li>How much of the slower growth is only currency? <small>Report, page 3</small></li>
+        <li>Why did inventory days rise when inventory fell? <small>Report, page 4</small></li>
+        <li>What is net cash worth after lease liabilities? <small>Report, page 5</small></li>
+      </ul>
+      <div class="files">
+          <div class="file"><h4>Excel</h4><p>Linked workbook with the tables and charts behind the analysis.</p><a class="btn" href="files/inditex-tables-and-charts.xlsx" download>Download Excel workbook</a><small>XLSX, 0.2 MB</small></div>
+          <div class="file"><h4>Word</h4><p>Written report with the full analysis and conclusions.</p><a class="btn" href="files/inditex-case-study.pdf">Open report (PDF)</a><small>PDF, 12 pages, 1.3 MB</small></div>
+        </div>
+      <p class="source">Source: Inditex annual accounts. FY2025 ended on 31 January 2026. Financial years end in different months: Inditex in January, H&amp;M in November, Fast Retailing in August. The split of the €1.9bn swing, the 20-year figure and the operating profit growth of the peers are extra calculations from the same workbook, made for this page.</p>
+    </div>
+  </section>
+  <a class="next lacquer" href="#superstore"><div class="wrap"><span>Next project</span><strong>Superstore</strong></div></a>
+</div>
+</div>
 </main>
 
 <footer class="foot">
-  <a href="index.html">© 2026 Giao Pham</a>
-  <button type="button" class="toggle" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span data-theme-label>Dark</span></button>
+  <div class="wrap">
+    <a href="index.html">© 2026 Giao Pham</a>
+    <span>Set in Vollkorn from Germany and Be Vietnam Pro from Vietnam.</span>
+  </div>
 </footer>
 
 </body>

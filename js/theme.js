@@ -1,24 +1,7 @@
-/* Sciencefolio — theme.js
-   Load in <head> (no defer) so the right look paints on the first frame. */
+/* theme.js: light or dark. Loaded in <head> so the right colours paint first. */
 (function () {
-
-  /* ---- TYPE PACK: the one setting to change --------------------------------
-     'grotesk' = Archivo + IBM Plex Mono  (lab voice: STEM)
-     'serif'   = Fraunces + Archivo caps  (seminar voice: social science, humanities) */
-  var PACK = 'grotesk';
-
   var root = document.documentElement;
-
-  /* Try the other pack without editing: add ?pack=serif (or ?pack=grotesk) to
-     any page address. It lasts for the browser tab only. */
-  try {
-    var q = new URLSearchParams(location.search).get('pack');
-    if (q === 'serif' || q === 'grotesk') sessionStorage.setItem('sf-pack', q);
-    PACK = sessionStorage.getItem('sf-pack') || PACK;
-  } catch (e) {}
-  if (PACK === 'serif') root.dataset.pack = 'serif';
-
-  /* ---- DARK / LIGHT: always opens in light; the footer toggle switches to dark */
+  root.classList.add('js');
   var saved = null;
   try { saved = localStorage.getItem('sf-theme'); } catch (e) {}
   root.dataset.theme = saved || 'light';
@@ -26,11 +9,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.querySelector('[data-theme-toggle]');
     if (!btn) return;
-    var label = btn.querySelector('[data-theme-label]') || btn;
     function paint() {
-      var dark = root.dataset.theme === 'dark';
-      label.textContent = dark ? 'Light' : 'Dark';
-      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light colours' : 'Switch to dark colours');
     }
     paint();
     btn.addEventListener('click', function () {

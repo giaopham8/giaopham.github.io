@@ -1,79 +1,51 @@
 /* ==========================================================================
-   SCIENCEFOLIO — tokens.css
-   The only file most people need to edit. Three decisions:
-   1) TYPE PACK   → set PACK in js/theme.js ('grotesk' default, or 'serif')
-   2) ACCENT      → uncomment one line below (or write your own hex)
-   3) COLORS      → paper / ink, if you want a different neutral
+   tokens.css: colours, type and spacing. Change the look here.
+
+   The palette comes from Vietnamese lacquer: a deep brown-red ground, duck
+   eggshell set into it, and a little gold. The same colours do a job in every
+   chart: ink = actual, gold = plan or benchmark, vermilion = loss.
+
+   Type: Vollkorn (made in Germany) for headings and figures,
+         Be Vietnam Pro (made in Vietnam) for reading text.
    ========================================================================== */
 
+@font-face { font-family: "Vollkorn"; src: url("../fonts/vollkorn.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
 :root {
-  /* ---- neutrals ------------------------------------------------------- */
-  --paper: #ffffff;
-  --ink: #1c2430;
-  --surface: #ffffff;
-  --heading: #14284b;         /* navy: names, titles, headings */
-  --muted: #a3b1c6;           /* peer bars in the comparison chart */
+  color-scheme: light;
+  /* ---- light pages: eggshell -------------------------------------------- */
+  --ground: #e1eae5;
+  --panel: #f0f5f1;
+  --ink: #2b1013;
+  --soft: #654c4b;
+  --line: rgb(43 16 19 / .2);
+  --faint: rgb(43 16 19 / .09);
+  --plan: #a06a00;      /* gold: budget, benchmark */
+  --loss: #c4321c;      /* vermilion: losses and cash gaps */
+  --jade: #00806c;      /* only for a third company in comparisons */
 
-  /* ---- 2) ACCENT ------------------------------------------------------
-     Blue, for links and buttons (light + dark values; the dark one needs
-     to be lighter so it stays readable).                                   */
-  --accent-light: #1d4ed8;
-  --accent-dark: #8ab4ff;
-  /* --accent-light: #2545d3;  --accent-dark: #8aa2ff;   cobalt  */
-  /* --accent-light: #1e6f50;  --accent-dark: #6fd1a8;   forest  */
-  /* --accent-light: #b4552d;  --accent-dark: #f0a07c;   rust    */
-  /* --accent-light: #6d28d9;  --accent-dark: #b99bff;   violet  */
-  --accent: var(--accent-light);
+  --display: "Vollkorn", "Iowan Old Style", Georgia, serif;
+  --text: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* ---- 1) TYPE PACK 01 · GROTESK (default, STEM) ---------------------- */
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-body: 'Archivo', system-ui, sans-serif;
-  --font-label: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-statement: var(--font-body);
-  --display-weight: 800;      /* name and page titles */
-  --display-tracking: -0.04em;
-  --display-leading: 0.95;
-  --head-weight: 700;         /* section headings */
-  --head-tracking: -0.03em;
-  --title-weight: 600;        /* entry, column and chapter titles */
-  --title-tracking: -0.015em;
-  --emph-weight: 700;
-  --emph-style: normal;
-  --label-transform: none;
-  --label-tracking: 0.04em;
-
-  /* ---- layout --------------------------------------------------------- */
-  --rule: 2px solid var(--heading);
-  --edge: clamp(20px, 5vw, 56px);
-  --wide: 960px;
-  --measure: 64ch;
+  --edge: clamp(20px, 5vw, 64px);
+  --bar: 60px;          /* height of the top bar */
+  --gap: clamp(80px, 10.5vw, 144px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* ---- 1) TYPE PACK 02 · SERIF (social science & humanities) -------------
-   Activate by setting PACK = 'serif' in js/theme.js                       */
-html[data-pack="serif"] {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-statement: 'Fraunces', Georgia, serif;
-  --font-label: 'Archivo', system-ui, sans-serif;
-  --display-weight: 600;
-  --display-tracking: -0.015em;
-  --display-leading: 1;
-  --head-weight: 600;
-  --head-tracking: -0.015em;
-  --title-weight: 500;
-  --title-tracking: -0.005em;
-  --emph-weight: 600;
-  --emph-style: italic;
-  --label-transform: uppercase;
-  --label-tracking: 0.1em;
+/* ---- lacquer: the dark scenes, and every page in dark mode --------------- */
+html[data-theme="dark"], .lacquer {
+  color-scheme: dark;
+  --ground: #3a1115;
+  --panel: #491b1f;
+  --ink: #ebf1ec;
+  --soft: #d3bcb7;
+  --line: rgb(235 241 236 / .26);
+  --faint: rgb(235 241 236 / .1);
+  --plan: #e0ae45;
+  --loss: #f9624a;
+  --jade: #45bfa9;
 }
-
-/* ---- dark mode (toggle in the footer) ---------------------------------- */
-html[data-theme="dark"] {
-  --paper: #10151f;
-  --ink: #eef1f6;
-  --surface: #10151f;
-  --heading: #cfdcf5;
-  --muted: #56657d;
-  --accent: var(--accent-dark);
-}
+html[data-theme="dark"] .lacquer { --ground: #290b0e; --panel: #3a1115; }

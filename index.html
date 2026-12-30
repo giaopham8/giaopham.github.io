@@ -5,84 +5,139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giao Pham · Finance portfolio</title>
 <meta name="description" content="Finance portfolio of Giao Pham, Economics &amp; Finance master’s student in Germany: FP&amp;A, controlling and financial analysis.">
+<meta property="og:title" content="Giao Pham · Finance portfolio">
+<meta property="og:description" content="Finance portfolio of Giao Pham, Economics &amp; Finance master’s student in Germany: FP&amp;A, controlling and financial analysis.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3a1115">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="preload" href="fonts/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- After changing a css or js file, raise the number after ?v= on every page, so browsers load the new file -->
-<link rel="stylesheet" href="css/tokens.css?v=5">
-<link rel="stylesheet" href="css/site.css?v=5">
-<script src="js/theme.js?v=5"></script>
-<script src="js/site.js?v=5" defer></script>
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=6">
+<script src="js/theme.js?v=6"></script>
+<script src="js/data/superstore.js?v=6" defer></script>
+<script src="js/data/inditex.js?v=6" defer></script>
+<script src="js/field.js?v=6" defer></script>
+<script src="js/site.js?v=6" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Main">
-  <a href="index.html" aria-current="page">Home</a>
-  <a href="about.html">About</a>
-  <a href="projects.html">Financial Projects</a>
-  <a href="research.html">Research</a>
+<nav class="nav lacquer" aria-label="Main">
+  <div>
+    <a class="nav-name" href="index.html">Giao Pham</a>
+    <span class="nav-break"></span>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Financial Projects</a>
+    <a href="research.html">Research</a>
+    <button type="button" class="toggle" data-theme-toggle aria-label="Switch to dark colours"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.2a6.8 6.8 0 0 0 0 13.6z" fill="currentColor"/></svg></button>
+  </div>
 </nav>
 
-<main>
-  <header class="hero">
-    <h1>Giao Pham</h1>
-    <p class="kicker">Economics &amp; Finance · Germany</p>
-    <hr class="short-rule">
-    <p class="statement">Master’s student in Economics and Finance with a data-driven mindset, combining financial expertise, analytical skills and AI to understand business performance and support better decision-making.</p>
-    <div class="btn-row">
-      <a class="btn btn-line" href="about.html">A bit about me</a>
-      <a class="btn" href="#projects">See my projects</a>
-    </div>
-  </header>
-
-  <!-- ============ FINANCIAL PROJECTS ============ -->
-  <section class="section" id="projects" aria-labelledby="projects-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="projects-h">Financial projects</h2>
-        <hr class="short-rule">
-      </div>
-      <div class="cards">
-        <a class="card" href="projects.html#superstore">
-          <span class="when">(01) FP&amp;A</span>
-          <strong class="big">$23.4k</strong>
-          <span class="card-title">Superstore: budget, forecast and variance model</span>
-          <span class="card-text">lost on sales discounted above 20%, while total profit was 14% above budget after nine months.</span>
-          <span class="card-tools">Excel · Power BI · PowerPoint</span>
-          <span class="card-go">Open project <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card" href="projects.html#inditex">
-          <span class="when">(02) Financial analysis</span>
-          <strong class="big">0.90x</strong>
-          <span class="card-title">Inditex: profitability, cash and peers</span>
-          <span class="card-text">is how far free cash flow covered the dividend in FY2025, down from 1.35x two years earlier.</span>
-          <span class="card-tools">Excel · Word</span>
-          <span class="card-go">Open project <span aria-hidden="true">→</span></span>
-        </a>
+<main id="main">
+<!-- ============ OPENING ============
+     The pieces are the 2,093 order lines of the Superstore project. Scrolling sorts them. -->
+<header class="scene lacquer" id="opening" style="--steps:4.4">
+  <div class="stage">
+    <canvas role="img" aria-label="2,093 order lines from the Superstore project. Sorted by discount, almost all lines above 20 percent discount lose money."></canvas>
+    <div class="beat hero-text on" data-from="0" data-to=".1">
+      <h1>Giao Pham</h1>
+      <p class="sub">Economics &amp; Finance, Germany</p>
+      <div>
+        <p class="statement">Master’s student in Economics and Finance with a data-driven mindset, combining financial expertise, analytical skills and AI to understand business performance and support better decision-making.</p>
+        <div class="btn-row">
+          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn btn-line" href="about.html">A bit about me</a>
+        </div>
       </div>
     </div>
-  </section>
+    <p class="beat stage-note on" data-from="0" data-to=".1" style="right:auto">2,093 order lines from my Superstore project, a public sample dataset. Scroll to sort them.</p>
+    <div class="beat" style="top:clamp(20px,5vh,56px)" data-from=".2" data-to=".38">
+      <h2>In date order, it looks like noise.</h2>
+      <p>Each piece is one order line. The higher it sits, the more profit it made. The bigger it is, the more it sold for.</p>
+    </div>
+    <div class="beat" style="top:clamp(20px,5vh,56px)" data-from=".44" data-to=".67">
+      <h2>Sort it by discount, and a line appears.</h2>
+      <p>Nothing moved up or down. The same orders are only in a different order, from no discount to 80%.</p>
+    </div>
+    <div class="beat" style="top:clamp(20px,5vh,56px)" data-from=".71" data-to="1">
+      <h2>Above 20% discount, almost every sale lost money.</h2>
+      <p>281 order lines, $23.4k lost. This is the part of finance I enjoy: finding the decision inside the data. <a href="projects.html#superstore">Read the Superstore case</a></p>
+    </div>
+  </div>
+</header>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact" aria-labelledby="contact-h">
-    <div class="wrap" style="text-align:center">
-      <div class="section-head" style="margin-bottom:20px">
-        <h2 id="contact-h">Let’s talk</h2>
-        <hr class="short-rule">
-      </div>
-      <p class="prose">With a data-driven mindset and a genuine curiosity about business performance, I’m looking for opportunities in financial analysis, FP&amp;A or controlling, where I can turn data into insights that drive better business decisions.</p>
+<!-- ============ FINANCIAL PROJECTS ============ -->
+<section class="section" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="projects-h">Financial projects</h2>
+      <p>Two case studies you can explore, each with the original files to download.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="projects.html#superstore">
+        <div>
+          <span class="kind">FP&amp;A</span>
+          <h3>Superstore: budget, forecast and variance model</h3>
+        </div>
+        <div>
+          <p class="figure-num">$23.4k</p>
+          <p class="card-text">lost on sales discounted above 20%, while total profit was 14% above budget after nine months.</p>
+        </div>
+        <svg class="mini" id="mini-superstore" viewBox="0 0 440 184" role="img" aria-label="Profit by discount level: positive up to 20 percent, negative above"></svg>
+        <div class="card-foot"><span>Excel, Power BI, PowerPoint</span><b>Open project</b></div>
+      </a>
+      <a class="card" href="projects.html#inditex">
+        <div>
+          <span class="kind">Financial analysis</span>
+          <h3>Inditex: profitability, cash and peers</h3>
+        </div>
+        <div>
+          <p class="figure-num">0.90x</p>
+          <p class="card-text">is how far free cash flow covered the dividend in FY2025, down from 1.35x two years earlier.</p>
+        </div>
+        <svg class="mini" id="mini-inditex" viewBox="0 0 440 184" role="img" aria-label="Free cash flow falls while dividends rise, and the lines cross in FY2025"></svg>
+        <div class="card-foot"><span>Excel, Word</span><b>Open project</b></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AT A GLANCE ============ -->
+<section class="section" aria-labelledby="glance-h">
+  <div class="wrap">
+    <h2 class="sr" id="glance-h">At a glance</h2>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>MSc in Economics &amp; Finance, Rhein-Waal University of Applied Sciences, Kleve</dd></div>
+      <div><dt>Looking for</dt><dd>Roles in financial analysis, FP&amp;A or controlling</dd></div>
+      <div><dt>Working with</dt><dd>Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python. English C1, German B1, Vietnamese native</dd></div>
+      <div><dt>Using AI</dt><dd>To draft code and text faster. I test and review it before it counts. <a href="projects.html#ss-ai">See how</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="lacquer" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <h2 id="contact-h">Let’s talk</h2>
+    <div>
+      <p>With a data-driven mindset and a genuine curiosity about business performance, I’m looking for opportunities in financial analysis, FP&amp;A or controlling, where I can turn data into insights that drive better business decisions.</p>
       <div class="btn-row">
         <a class="btn" href="mailto:work.ptqgiao8@gmail.com">work.ptqgiao8@gmail.com</a>
         <a class="btn btn-line" href="https://www.linkedin.com/in/giaopham86/">LinkedIn</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
-  <a href="index.html">© 2026 Giao Pham</a>
-  <button type="button" class="toggle" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg><span data-theme-label>Dark</span></button>
+  <div class="wrap">
+    <a href="index.html">© 2026 Giao Pham</a>
+    <span>Set in Vollkorn from Germany and Be Vietnam Pro from Vietnam.</span>
+  </div>
 </footer>
 
 </body>
