@@ -8,7 +8,7 @@ and JavaScript.
 
 - **Home is about Giao, not about one project.** A tangled gold line straightens as you
   scroll through her own words. About, Financial projects and Research have the same weight.
-- **Colours:** light grey and white pages with a deep lacquer red and a little gold. In every
+- **Colours:** light grey and white pages with midnight navy and a little gold. In every
   chart, ink = actual, gold = budget or dividend, vermilion = loss or gap.
 - **Projects stay simple.** Every chart and every statement is also in the reports, and each
   part names the page it comes from. Do not add new findings here.

@@ -1,7 +1,7 @@
 /* ==========================================================================
    tokens.css: colours, type and spacing. Change the look here.
 
-   Light grey and white pages with a deep lacquer red and a little gold. The
+   Light grey and white pages with midnight navy and a little gold. The
    same colours do one job in every chart: ink = actual, gold = budget or
    dividend, vermilion = loss or gap.
 
@@ -16,24 +16,24 @@
 :root {
   color-scheme: light;
   /* ---- the main colour: change it here -------------------------------------- */
-  --deep: #3a1115;       /* top bar and dark sections */
-  --deep-panel: #491b1f; /* chart panels on dark sections */
-  --deeper: #290b0e;     /* dark sections when the whole page is dark */
-  --dark-ink: #2b1013;   /* text on light pages */
+  --deep: #13203a;       /* top bar and dark sections */
+  --deep-panel: #1e2e4d; /* chart panels on dark sections */
+  --deeper: #0c1629;     /* dark sections when the whole page is dark */
+  --dark-ink: #121c31;   /* text on light pages */
   --on-deep: #f6f4f3;    /* text on dark sections */
-  --glow: 255 206 160;   /* soft light on the opening */
+  --glow: 150 185 255;   /* soft light on the opening */
 
   /* ---- light pages: light grey with white panels ------------------------ */
   --ground: #f2f2f2;
   --panel: #ffffff;
   --ink: var(--dark-ink);
-  --soft: #654c4b;
-  --mid: #ab9e9d;       /* smaller parts of a whole */
-  --line: rgb(43 16 19 / .2);
-  --faint: rgb(43 16 19 / .09);
+  --soft: #4c566b;
+  --mid: #9aa2b1;       /* smaller parts of a whole */
+  --line: rgb(18 28 49 / .2);
+  --faint: rgb(18 28 49 / .07);
   --plan: #a06a00;      /* gold: budget, benchmark */
   --loss: #c4321c;      /* vermilion: losses and cash gaps */
-  --blue: #1f68b0;      /* only for a third company in comparisons */
+  --blue: #3b82c4;      /* only for a third company in comparisons */
 
   --display: "Vollkorn", "Iowan Old Style", Georgia, serif;
   --text: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -44,18 +44,18 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* ---- lacquer: the dark scenes, and every page in dark mode --------------- */
+/* ---- "lacquer": the navy sections, and every page in dark mode ----------- */
 html[data-theme="dark"], .lacquer {
   color-scheme: dark;
   --ground: var(--deep);
   --panel: var(--deep-panel);
   --ink: var(--on-deep);
-  --soft: #d3bcb7;
-  --mid: #ad8d8a;
+  --soft: #bbc5d8;
+  --mid: #8794ae;
   --line: rgb(246 244 243 / .26);
   --faint: rgb(246 244 243 / .1);
-  --plan: #e0ae45;
+  --plan: #e2b04a;
   --loss: #f9624a;
-  --blue: #4a97e2;
+  --blue: #6fb0f0;
 }
 html[data-theme="dark"] .lacquer { --ground: var(--deeper); --panel: var(--deep); }
