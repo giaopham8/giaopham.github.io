@@ -158,10 +158,9 @@ button.bar:hover, .bar[aria-pressed="true"] { background: var(--faint); }
 .lines .end.dim { opacity: 1; font-weight: 400; }
 .lines .hot { stroke-width: 5; }
 
-/* ---- a hundred lines ---------------------------------------------------- */
-.hundred { display: flex; height: clamp(190px, 28vh, 260px); margin: 6px 0 12px; }
-.hundred > div { position: relative; flex: 0 0 auto; background: repeating-linear-gradient(90deg, var(--c) 0 calc(100cqw / 100 * .62), transparent calc(100cqw / 100 * .62) calc(100cqw / 100)); transition: width .8s var(--ease); }
-.hundred-box { container-type: inline-size; }
+/* ---- €100 of sales: one plain bar in four parts --------------------------- */
+.hundred { display: flex; gap: 3px; height: 84px; margin: 6px 0 14px; }
+.hundred > div { flex: 1 1 0; min-width: 0; display: grid; place-items: center; background: var(--c); color: var(--t); font-size: clamp(13px, 1.4vw, 19px); font-weight: 600; font-variant-numeric: tabular-nums; transition: flex-grow .7s var(--ease); }
 .hundred-key { display: grid; gap: 0; }
 .hundred-key > div { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .hundred-key i { width: 14px; height: 14px; background: var(--c); }

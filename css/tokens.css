@@ -10,6 +10,7 @@
 
 @font-face { font-family: "Vollkorn"; src: url("../fonts/vollkorn.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
@@ -42,7 +43,7 @@ html[data-theme="dark"], .lacquer {
   --panel: #491b1f;
   --ink: #f6f4f3;
   --soft: #d3bcb7;
-  --mid: #8f6e6d;
+  --mid: #ad8d8a;
   --line: rgb(246 244 243 / .26);
   --faint: rgb(246 244 243 / .1);
   --plan: #e0ae45;
