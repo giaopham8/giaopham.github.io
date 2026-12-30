@@ -41,30 +41,11 @@ for r in raw:
     d = r[head["Order Date"]]
     d = d if isinstance(d, datetime) else datetime.strptime(d, "%m/%d/%Y")
     if date(2017, 1, 1) <= d.date() <= date(2017, 9, 30):
-        rows.append(dict(day=(d.date() - date(2017, 1, 1)).days, disc=round(r[head["Discount"]], 2),
-                         sales=r[head["Sales"]], profit=r[head["Profit"]], sub=r[head["Sub-Category"]],
-                         state=r[head["State"]]))
+        rows.append(dict(disc=round(r[head["Discount"]], 2), sales=r[head["Sales"]], profit=r[head["Profit"]]))
 
-levels = sorted({x["disc"] for x in rows})
-subs = sorted({x["sub"] for x in rows})
-rows.sort(key=lambda x: (x["day"], x["disc"]))
-
-by_level = []
-for lv in levels:
-    g = [x for x in rows if x["disc"] == lv]
-    by_level.append([lv, len(g), r1(sum(x["sales"] for x in g)), r1(sum(x["profit"] for x in g)),
-                     sum(x["profit"] < 0 for x in g)])
-
-states = {}
-for x in rows:
-    s = states.setdefault(x["state"], [0, 0.0, 0.0, 0, 0.0])
-    s[0] += 1
-    s[1] += x["sales"]
-    s[2] += x["profit"]
-    if x["disc"] > 0.2:
-        s[3] += 1
-        s[4] += x["profit"]
-states = {k: [v[0], r1(v[1]), r1(v[2]), v[3], r1(v[4])] for k, v in sorted(states.items())}
+# Discount levels, grouped as in the presentation (page 7)
+bands = [["No discount", -1, 0], ["Up to 10%", 0, .1], ["10 – 20%", .1, .2], ["20 – 30%", .2, .3], ["Over 30%", .3, 1]]
+bands = [[name, r1(sum(x["profit"] for x in rows if lo < x["disc"] <= hi))] for name, lo, hi in bands]
 
 # Monthly plan by category (Financial_Performance, section 4)
 fp = wb["Financial_Performance"]
@@ -87,20 +68,11 @@ same = [[ba.cell(i, 1).value, round(ba.cell(i, 4).value, 4), round(ba.cell(i, 7)
 
 total_sales, total_profit = sum(x["sales"] for x in rows), sum(x["profit"] for x in rows)
 assert abs(total_sales - fc["D20"].value) < 0.01 and abs(total_profit - fc["H20"].value) < 0.01
-assert abs(sum(v[2] for v in by_level) - total_sales) < 1
 assert len(rows) == ba["B153"].value
 
 save("superstore.js", "SUPERSTORE", {
-    "levels": levels, "subs": subs,
-    # one order line: day of 2017, discount level, revenue, profit, product group
-    "lines": ";".join(f'{x["day"]},{levels.index(x["disc"])},{r1(x["sales"])},{r1(x["profit"])},{subs.index(x["sub"])}'
-                      for x in rows),
-    "byLevel": by_level, "states": states, "plan": plan, "same": same,
-    "ytd": {"revenue": r1(total_sales), "profit": r1(total_profit)},
-    "outlook": {"ytdProfit": fc["H20"].value, "restRevenue": fc["M20"].value, "restMargin": fc["K20"].value,
-                "budget": fc["K9"].value,
-                "scenarios": {sc.cell(i, 3).value: [sc.cell(i, 4).value, sc.cell(i, 5).value, r1(sc.cell(i, 10).value)]
-                              for i in (14, 15, 16)}},
+    "bands": bands, "same": same, "plan": plan,
+    "outlook": [["Budget", r1(fc["K9"].value)]] + [[sc.cell(i, 3).value.capitalize(), r1(sc.cell(i, 10).value)] for i in (14, 15, 16)],
 })
 
 # ------------------------------------------------------------------- Inditex
@@ -110,10 +82,9 @@ three = lambda ws, row: [ws.cell(row, c).value for c in (2, 3, 4)]
 save("inditex.js", "INDITEX", {
     "years": ["FY2023", "FY2024", "FY2025"],
     "items": {t1.cell(i, 1).value: three(t1, i) for i in range(5, 15)},
-    "cash": {a1.cell(i, 1).value.replace(" (€m)", ""): three(a1, i) for i in (10, 11, 12, 13, 14, 17)},
+    "cash": {a1.cell(i, 1).value.replace(" (€m)", ""): three(a1, i) for i in (13, 14)},
     "hundred": {f28.cell(i, 1).value: [round(v, 2) for v in three(f28, i)] for i in range(45, 49)},
     "peers": {t3.cell(i, 1).value: [[round(t3.cell(i, c + k).value, 4) for k in range(3)] for c in (2, 5, 8)]
               for i in range(6, 12)},
-    "peerProfit": {"H&M Group": three(t3, 17), "Fast Retailing": three(t3, 19)},
 })
 print(f"{len(rows)} order lines, revenue {total_sales:,.0f}, profit {total_profit:,.0f}: data written.")

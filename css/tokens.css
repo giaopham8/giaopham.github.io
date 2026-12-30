@@ -1,12 +1,11 @@
 /* ==========================================================================
    tokens.css: colours, type and spacing. Change the look here.
 
-   The palette comes from Vietnamese lacquer: a deep brown-red ground, duck
-   eggshell set into it, and a little gold. The same colours do a job in every
-   chart: ink = actual, gold = plan or benchmark, vermilion = loss.
+   Light grey and white pages with a deep lacquer red and a little gold. The
+   same colours do one job in every chart: ink = actual, gold = budget or
+   dividend, vermilion = loss or gap.
 
-   Type: Vollkorn (made in Germany) for headings and figures,
-         Be Vietnam Pro (made in Vietnam) for reading text.
+   Type: Vollkorn for headings and figures, Be Vietnam Pro for reading text.
    ========================================================================== */
 
 @font-face { font-family: "Vollkorn"; src: url("../fonts/vollkorn.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -15,16 +14,17 @@
 
 :root {
   color-scheme: light;
-  /* ---- light pages: eggshell -------------------------------------------- */
-  --ground: #e1eae5;
-  --panel: #f0f5f1;
+  /* ---- light pages: light grey with white panels ------------------------ */
+  --ground: #f2f2f2;
+  --panel: #ffffff;
   --ink: #2b1013;
   --soft: #654c4b;
+  --mid: #ab9e9d;       /* smaller parts of a whole */
   --line: rgb(43 16 19 / .2);
   --faint: rgb(43 16 19 / .09);
   --plan: #a06a00;      /* gold: budget, benchmark */
   --loss: #c4321c;      /* vermilion: losses and cash gaps */
-  --jade: #00806c;      /* only for a third company in comparisons */
+  --blue: #1f68b0;      /* only for a third company in comparisons */
 
   --display: "Vollkorn", "Iowan Old Style", Georgia, serif;
   --text: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -40,12 +40,13 @@ html[data-theme="dark"], .lacquer {
   color-scheme: dark;
   --ground: #3a1115;
   --panel: #491b1f;
-  --ink: #ebf1ec;
+  --ink: #f6f4f3;
   --soft: #d3bcb7;
-  --line: rgb(235 241 236 / .26);
-  --faint: rgb(235 241 236 / .1);
+  --mid: #8f6e6d;
+  --line: rgb(246 244 243 / .26);
+  --faint: rgb(246 244 243 / .1);
   --plan: #e0ae45;
   --loss: #f9624a;
-  --jade: #45bfa9;
+  --blue: #4a97e2;
 }
 html[data-theme="dark"] .lacquer { --ground: #290b0e; --panel: #3a1115; }

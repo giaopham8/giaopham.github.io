@@ -124,53 +124,69 @@
     mark();
   });
 
-  /* ---- home: noise, then order, then the finding ----------------------------- */
+  /* ---- home: a tangled line that finds its way as you scroll ------------------ */
   var home = $('#opening');
-  if (home && window.makeField) {
-    var text = $('.hero-text', home);
-    var field = window.makeField($('canvas', home), {
-      box: function (name, W, H) {
-        var side = W < 720 ? 18 : Math.max(24, W * .05);
-        var used = text.offsetTop + text.offsetHeight;
-        if (name === 'date-low') return { l: side, r: W - side, t: Math.min(Math.max(used - H * .02, H * .5), H * .78), b: H - (W < 720 ? 112 : 46) };
-        return { l: side, r: W - side, t: H * (W < 720 ? .4 : .36), b: H - 42 };
+  if (home) (function () {
+    var cv = $('canvas', home), c = cv.getContext('2d'), N = 520, W = 0, H = 0, now = 0, alive = false;
+    var off = new Float32Array(N + 1), speed = new Float32Array(N + 1), px = new Float32Array(N + 1), py = new Float32Array(N + 1), hand = null;
+    var smooth = function (t) { return t * t * (3 - 2 * t); };
+    function shape() {
+      /* loose = 1: full tangle, loose = 0: straight line from edge to edge */
+      var loose = 1 - smooth(part(now, .06, .84)), small = W < 720;
+      var Y = H * (small ? .845 : .8) + (H * .66 - H * (small ? .845 : .8)) * (1 - loose), A = W * (small ? .27 : .155), B = H * (small ? .062 : .1);
+      for (var i = 0; i <= N; i++) {
+        var s = i / N, e = Math.exp(-Math.pow((s - .5) / .2, 2)) * loose, a = s * 6.283 * 9.2;
+        px[i] = -30 + s * (W + 60) + e * A * (Math.sin(a) + .5 * Math.cos(a * .53 + .8));
+        py[i] = Y + e * B * (Math.cos(a * 1.04) + .42 * Math.sin(a * .41 + 2.6)) + off[i];
       }
-    });
-    scene(home, function (p) {
-      if (p < .36) field.draw({ a: 'date-low', b: 'date-high', t: part(p, .06, .26), axisA: 0, axisB: part(p, .2, .28) });
-      else field.draw({ a: 'date-high', b: 'level-high', t: part(p, .4, .62), loss: part(p, .7, .74), dim: part(p, .7, .8) });
-    });
-    if (document.fonts) document.fonts.ready.then(field.redo);
-  }
+    }
+    function draw() {
+      if (!W) return;
+      shape();
+      c.clearRect(0, 0, W, H);
+      c.beginPath(); c.moveTo(px[0], py[0]);
+      for (var i = 1; i <= N; i++) c.lineTo(px[i], py[i]);
+      c.strokeStyle = '#e0ae45'; c.lineWidth = W < 720 ? 2.4 : 3.4; c.lineJoin = c.lineCap = 'round'; c.stroke();
+    }
+    /* touch the line and it swings like a string, then comes to rest */
+    function swing() {
+      var energy = 0;
+      for (var k = 0; k < 5; k++) {
+        for (var i = 1; i < N; i++) speed[i] = (speed[i] + .42 * (off[i - 1] + off[i + 1] - 2 * off[i]) - .0009 * off[i]) * .991;
+        for (i = 1; i < N; i++) off[i] += speed[i];
+      }
+      if (hand) for (i = 1; i < N; i++) {
+        var d = (px[i] - hand[0]) / 90, g = Math.exp(-d * d);
+        if (g > .02) { off[i] += ((hand[1] - (py[i] - off[i])) * g - off[i]) * .3 * g; speed[i] *= 1 - g; }
+      }
+      for (i = 1; i < N; i++) energy += Math.abs(off[i]) + Math.abs(speed[i]);
+      draw();
+      if (energy > 14 || hand) requestAnimationFrame(swing); else { off.fill(0); speed.fill(0); alive = false; draw(); }
+    }
+    if (!calm) {
+      var stage = $('.stage', home);
+      stage.addEventListener('pointermove', function (e) {
+        var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, near = false;
+        if (now > .5) for (var i = 0; i <= N && !near; i += 4) near = Math.abs(px[i] - x) < 14 && Math.abs(py[i] - y) < (hand ? 80 : 26);
+        hand = near ? [x, y] : null;
+        if (near && !alive) { alive = true; requestAnimationFrame(swing); }
+      });
+      stage.addEventListener('pointerleave', function () { hand = null; });
+    }
+    new ResizeObserver(function () {
+      var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!r.width) return;
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
+    }).observe(cv);
+    scene(home, function (p) { now = p; if (!alive) draw(); });
+  })();
 
-  /* small pictures on the project panels, drawn from the same data */
   var NS = 'http://www.w3.org/2000/svg';
-  function svg(tag, attrs, parent, textContent) {
+  function svg(tag, attrs, parent) {
     var n = document.createElementNS(NS, tag);
     Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
-    if (textContent !== undefined) n.textContent = textContent;
     if (parent) parent.appendChild(n);
     return n;
-  }
-  var m1 = $('#mini-superstore'), m2 = $('#mini-inditex');
-  if (m1 && window.SUPERSTORE) {
-    var v = window.SUPERSTORE.byLevel, w = 440 / v.length, y = function (x) { return 100 - Math.sign(x) * Math.sqrt(Math.abs(x) / 66420) * 96; };
-    svg('line', { x1: 0, x2: 440, y1: 100, y2: 100, stroke: 'currentColor', 'stroke-width': 1, opacity: .5 }, m1);
-    v.forEach(function (l, i) {
-      var a = y(l[3]);
-      svg('rect', { x: i * w + 3, width: w - 6, y: Math.min(a, 100), height: Math.max(2, Math.abs(a - 100)), style: 'fill:' + (l[3] < 0 ? 'var(--loss)' : 'var(--ink)') }, m1);
-      if ([0, 3, 4, 11].indexOf(i) > -1) svg('text', { x: i * w + w / 2, y: 178, 'text-anchor': 'middle', 'font-size': 14, fill: 'currentColor' }, m1, Math.round(l[0] * 100) + '%');
-    });
-  }
-  if (m2 && window.INDITEX) {
-    var it = window.INDITEX.items, yy = function (x) { return 150 - (x - 3500) / 1900 * 132; }, xs = [10, 160, 310];
-    [['Free cash flow', 'var(--loss)', 'Free cash flow'], ['Dividends paid', 'var(--plan)', 'Dividends']].forEach(function (s) {
-      var vals = it[s[0]];
-      svg('polyline', { points: vals.map(function (q, i) { return xs[i] + ',' + yy(q); }).join(' '), style: 'fill:none;stroke:' + s[1] + ';stroke-width:3' }, m2);
-      vals.forEach(function (q, i) { svg('circle', { cx: xs[i], cy: yy(q), r: 5, style: 'fill:' + s[1] }, m2); });
-      svg('text', { x: 324, y: yy(vals[2]) + 5, 'font-size': 14, fill: 'currentColor' }, m2, s[2]);
-    });
-    window.INDITEX.years.forEach(function (t, i) { svg('text', { x: xs[i], y: 178, 'text-anchor': i ? 'middle' : 'start', 'font-size': 14, fill: 'currentColor' }, m2, t); });
   }
 
   /* ---- about: a line that starts tangled and finds its way ------------------- */

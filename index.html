@@ -13,13 +13,10 @@
 <link rel="preload" href="fonts/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- After changing a css or js file, raise the number after ?v= on every page, so browsers load the new file -->
-<link rel="stylesheet" href="css/tokens.css?v=6">
-<link rel="stylesheet" href="css/site.css?v=6">
-<script src="js/theme.js?v=6"></script>
-<script src="js/data/superstore.js?v=6" defer></script>
-<script src="js/data/inditex.js?v=6" defer></script>
-<script src="js/field.js?v=6" defer></script>
-<script src="js/site.js?v=6" defer></script>
+<link rel="stylesheet" href="css/tokens.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=7">
+<script src="js/theme.js?v=7"></script>
+<script src="js/site.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,73 +34,30 @@
 </nav>
 
 <main id="main">
-<!-- ============ OPENING ============
-     The pieces are the 2,093 order lines of the Superstore project. Scrolling sorts them. -->
-<header class="scene lacquer" id="opening" style="--steps:4.4">
+<!-- ============ OPENING ============ The line is drawn by js/site.js and straightens as you scroll. -->
+<header class="scene lacquer" id="opening" style="--steps:3.4">
   <div class="stage">
-    <canvas role="img" aria-label="2,093 order lines from the Superstore project. Sorted by discount, almost all lines above 20 percent discount lose money."></canvas>
-    <div class="beat hero-text on" data-from="0" data-to=".1">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat hero-text on" data-from="0" data-to=".2">
       <h1>Giao Pham</h1>
       <p class="sub">Economics &amp; Finance, Germany</p>
       <div>
         <p class="statement">Master’s student in Economics and Finance with a data-driven mindset, combining financial expertise, analytical skills and AI to understand business performance and support better decision-making.</p>
         <div class="btn-row">
-          <a class="btn" href="#projects">See my projects</a>
-          <a class="btn btn-line" href="about.html">A bit about me</a>
+          <a class="btn" href="about.html">A bit about me</a>
+          <a class="btn btn-line" href="projects.html">See my projects</a>
         </div>
       </div>
     </div>
-    <p class="beat stage-note on" data-from="0" data-to=".1" style="right:auto">2,093 order lines from my Superstore project, a public sample dataset. Scroll to sort them.</p>
-    <div class="beat" style="top:clamp(20px,5vh,56px)" data-from=".2" data-to=".38">
-      <h2>In date order, it looks like noise.</h2>
-      <p>Each piece is one order line. The higher it sits, the more profit it made. The bigger it is, the more it sold for.</p>
+    <div class="beat story" data-from=".28" data-to=".62">
+      <h2>Made in Vietnam. Shining in Germany.</h2>
+      <p>I come from a small city in a small country. Moving to a much bigger country, I had to figure things out on my own. And I did.</p>
     </div>
-    <div class="beat" style="top:clamp(20px,5vh,56px)" data-from=".44" data-to=".67">
-      <h2>Sort it by discount, and a line appears.</h2>
-      <p>Nothing moved up or down. The same orders are only in a different order, from no discount to 80%.</p>
-    </div>
-    <div class="beat" style="top:clamp(20px,5vh,56px)" data-from=".71" data-to="1">
-      <h2>Above 20% discount, almost every sale lost money.</h2>
-      <p>281 order lines, $23.4k lost. This is the part of finance I enjoy: finding the decision inside the data. <a href="projects.html#superstore">Read the Superstore case</a></p>
+    <div class="beat story" data-from=".7" data-to="1">
+      <h2>Whatever comes next, I know I’ll find my way.</h2>
     </div>
   </div>
 </header>
-
-<!-- ============ FINANCIAL PROJECTS ============ -->
-<section class="section" id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="projects-h">Financial projects</h2>
-      <p>Two case studies you can explore, each with the original files to download.</p>
-    </div>
-    <div class="cards">
-      <a class="card" href="projects.html#superstore">
-        <div>
-          <span class="kind">FP&amp;A</span>
-          <h3>Superstore: budget, forecast and variance model</h3>
-        </div>
-        <div>
-          <p class="figure-num">$23.4k</p>
-          <p class="card-text">lost on sales discounted above 20%, while total profit was 14% above budget after nine months.</p>
-        </div>
-        <svg class="mini" id="mini-superstore" viewBox="0 0 440 184" role="img" aria-label="Profit by discount level: positive up to 20 percent, negative above"></svg>
-        <div class="card-foot"><span>Excel, Power BI, PowerPoint</span><b>Open project</b></div>
-      </a>
-      <a class="card" href="projects.html#inditex">
-        <div>
-          <span class="kind">Financial analysis</span>
-          <h3>Inditex: profitability, cash and peers</h3>
-        </div>
-        <div>
-          <p class="figure-num">0.90x</p>
-          <p class="card-text">is how far free cash flow covered the dividend in FY2025, down from 1.35x two years earlier.</p>
-        </div>
-        <svg class="mini" id="mini-inditex" viewBox="0 0 440 184" role="img" aria-label="Free cash flow falls while dividends rise, and the lines cross in FY2025"></svg>
-        <div class="card-foot"><span>Excel, Word</span><b>Open project</b></div>
-      </a>
-    </div>
-  </div>
-</section>
 
 <!-- ============ AT A GLANCE ============ -->
 <section class="section" aria-labelledby="glance-h">
@@ -112,9 +66,20 @@
     <dl class="facts">
       <div><dt>Studying</dt><dd>MSc in Economics &amp; Finance, Rhein-Waal University of Applied Sciences, Kleve</dd></div>
       <div><dt>Looking for</dt><dd>Roles in financial analysis, FP&amp;A or controlling</dd></div>
-      <div><dt>Working with</dt><dd>Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python. English C1, German B1, Vietnamese native</dd></div>
-      <div><dt>Using AI</dt><dd>To draft code and text faster. I test and review it before it counts. <a href="projects.html#ss-ai">See how</a></dd></div>
+      <div><dt>Working with</dt><dd>Advanced Excel (Power Query, PivotTables, VBA), Power BI, Stata, Python</dd></div>
+      <div><dt>Speaking</dt><dd>English (C1), German (B1), Vietnamese (native)</dd></div>
     </dl>
+  </div>
+</section>
+
+<!-- ============ THREE WAYS IN ============ All three have the same weight. -->
+<section class="section" aria-label="Pages">
+  <div class="wrap">
+    <nav class="doors" aria-label="More about Giao">
+      <a href="about.html"><strong>About me</strong><span>My path, roles, education and challenges</span></a>
+      <a href="projects.html"><strong>Financial projects</strong><span>Case studies with the files to download</span></a>
+      <a href="research.html"><strong>Research</strong><span>FinTech, green growth and sovereign credit ratings</span></a>
+    </nav>
   </div>
 </section>
 
@@ -136,7 +101,6 @@
 <footer class="foot">
   <div class="wrap">
     <a href="index.html">© 2026 Giao Pham</a>
-    <span>Set in Vollkorn from Germany and Be Vietnam Pro from Vietnam.</span>
   </div>
 </footer>
 
