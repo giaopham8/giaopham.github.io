@@ -146,7 +146,7 @@
       c.clearRect(0, 0, W, H);
       c.beginPath(); c.moveTo(px[0], py[0]);
       for (var i = 1; i <= N; i++) c.lineTo(px[i], py[i]);
-      c.strokeStyle = '#e0ae45'; c.lineWidth = W < 720 ? 2.4 : 3.4; c.lineJoin = c.lineCap = 'round'; c.stroke();
+      c.strokeStyle = getComputedStyle(cv).getPropertyValue('--plan'); c.lineWidth = W < 720 ? 2.4 : 3.4; c.lineJoin = c.lineCap = 'round'; c.stroke();
     }
     /* touch the line and it swings like a string, then comes to rest */
     function swing() {

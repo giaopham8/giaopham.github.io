@@ -15,10 +15,18 @@
 
 :root {
   color-scheme: light;
+  /* ---- the main colour: change it here -------------------------------------- */
+  --deep: #3a1115;       /* top bar and dark sections */
+  --deep-panel: #491b1f; /* chart panels on dark sections */
+  --deeper: #290b0e;     /* dark sections when the whole page is dark */
+  --dark-ink: #2b1013;   /* text on light pages */
+  --on-deep: #f6f4f3;    /* text on dark sections */
+  --glow: 255 206 160;   /* soft light on the opening */
+
   /* ---- light pages: light grey with white panels ------------------------ */
   --ground: #f2f2f2;
   --panel: #ffffff;
-  --ink: #2b1013;
+  --ink: var(--dark-ink);
   --soft: #654c4b;
   --mid: #ab9e9d;       /* smaller parts of a whole */
   --line: rgb(43 16 19 / .2);
@@ -39,9 +47,9 @@
 /* ---- lacquer: the dark scenes, and every page in dark mode --------------- */
 html[data-theme="dark"], .lacquer {
   color-scheme: dark;
-  --ground: #3a1115;
-  --panel: #491b1f;
-  --ink: #f6f4f3;
+  --ground: var(--deep);
+  --panel: var(--deep-panel);
+  --ink: var(--on-deep);
   --soft: #d3bcb7;
   --mid: #ad8d8a;
   --line: rgb(246 244 243 / .26);
@@ -50,4 +58,4 @@ html[data-theme="dark"], .lacquer {
   --loss: #f9624a;
   --blue: #4a97e2;
 }
-html[data-theme="dark"] .lacquer { --ground: #290b0e; --panel: #3a1115; }
+html[data-theme="dark"] .lacquer { --ground: var(--deeper); --panel: var(--deep); }

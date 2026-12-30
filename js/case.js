@@ -315,7 +315,7 @@
   /* ======================= Inditex: €100 of sales ============================ */
   (function () {
     var fig = $('#fig-hundred'), bar = $('.hundred', fig), key = $('.hundred-key', fig), y;
-    var parts = [['Cost of sales', 'var(--ink)', 'Cost of sales', 'var(--panel)'], ['Operating expenses', 'var(--soft)', 'Operating expenses', 'var(--panel)'], ['Depreciation and other (derived)', 'var(--mid)', 'Depreciation and other', '#2b1013'], ['EBIT', 'var(--plan)', 'Operating profit (EBIT)', 'var(--panel)']].map(function (p) {
+    var parts = [['Cost of sales', 'var(--ink)', 'Cost of sales', 'var(--panel)'], ['Operating expenses', 'var(--soft)', 'Operating expenses', 'var(--panel)'], ['Depreciation and other (derived)', 'var(--mid)', 'Depreciation and other', 'var(--dark-ink)'], ['EBIT', 'var(--plan)', 'Operating profit (EBIT)', 'var(--panel)']].map(function (p) {
       var o = { v: X.hundred[p[0]], b: el('div', '', bar) }, r = el('div', '', key), i = el('i', '', r);
       o.b.style.setProperty('--c', p[1]); o.b.style.setProperty('--t', p[3]); i.style.setProperty('--c', p[1]); el('span', '', r, p[2]); o.n = el('b', '', r); o.d = el('small', '', r); return o;
     });

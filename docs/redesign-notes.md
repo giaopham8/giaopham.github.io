@@ -18,7 +18,7 @@ and JavaScript.
 
 | To change | Edit |
 | --- | --- |
-| Colours, fonts, spacing | `css/tokens.css` |
+| Colours, fonts, spacing | `css/tokens.css` (the main colour is one block at the top) |
 | Shared layout, Home, About, Research | `css/site.css`, `js/site.js` |
 | Projects | texts in `projects.html`, look in `css/case.css`, charts in `js/case.js` |
 | Chart data | `js/data/`, written by `tools/build_data.py` from the workbooks in `files/` |
