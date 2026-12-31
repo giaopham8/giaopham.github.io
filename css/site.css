@@ -85,9 +85,8 @@ html[data-theme="dark"] .toggle svg { transform: rotate(180deg); }
 .hero-text .btn-row { margin-top: clamp(12px, 2vh, 20px); }
 .story { top: clamp(28px, 11vh, 120px); }
 .story h2 { font-size: clamp(36px, 6.2vw, 92px); line-height: 1.02; max-width: 19ch; }
-.story p { font-size: clamp(17px, 1.5vw, 21px); margin-top: 30px; }
-.did { font: 700 1.4em/1.2 var(--display); font-variant-numeric: lining-nums; }
-.story p.did { font-size: clamp(24px, 2.2vw, 31px); margin-top: 10px; }
+.story .quoted { max-width: 24ch; text-indent: -.4em; } /* the opening mark hangs outside the text */
+.did { font-weight: 600; }
 
 /* ---- sections ------------------------------------------------------------ */
 .section { padding-block: var(--gap); }
