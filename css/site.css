@@ -86,6 +86,8 @@ html[data-theme="dark"] .toggle svg { transform: rotate(180deg); }
 .story { top: clamp(28px, 11vh, 120px); }
 .story h2 { font-size: clamp(36px, 6.2vw, 92px); max-width: 19ch; }
 .story p { font-size: clamp(17px, 1.5vw, 21px); margin-top: 20px; }
+.story p.did { margin-top: 10px; }
+.did { font-weight: 600; font-style: italic; }
 
 /* ---- sections ------------------------------------------------------------ */
 .section { padding-block: var(--gap); }
