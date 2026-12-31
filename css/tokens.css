@@ -5,14 +5,12 @@
    same colours do one job in every chart: ink = actual, gold = budget or
    dividend, vermilion = loss or gap.
 
-   Type: Vollkorn for headings and figures, Be Vietnam Pro for reading text.
+   Type: Ysabeau for headings and figures, Be Vietnam Pro for reading text.
    ========================================================================== */
 
-@font-face { font-family: "Vollkorn"; src: url("../fonts/vollkorn.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Ysabeau"; src: url("../fonts/ysabeau.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/be-vietnam-pro-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -36,7 +34,7 @@
   --loss: #c4321c;      /* vermilion: losses and cash gaps */
   --blue: #3b82c4;      /* only for a third company in comparisons */
 
-  --display: "Vollkorn", "Iowan Old Style", Georgia, serif;
+  --display: "Ysabeau", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
   --text: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --edge: clamp(20px, 5vw, 64px);
